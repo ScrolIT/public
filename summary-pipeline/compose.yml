@@ -1,0 +1,41 @@
+# Runs the summary model server and the poller together for an end-to-end
+# test on one GPU host. See poller/README.md and llm/RUN_GUIDE.md.
+services:
+  # The summary model server: llama.cpp's llama-server (llm/RUN_GUIDE.md).
+  llm:
+    build: ./llm
+    image: scrolit-summary-ai:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      # The GGUF model file stays on the host and is mounted read-only.
+      - ${MODEL_DIR:-/mnt/data/models/gemma-4-26B-A4B-it-Q6_K-gguf}:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  poller:
+    build:
+      context: .
+      dockerfile: poller/Dockerfile
+    image: scrolit-poller:latest
+    depends_on:
+      - llm
+    environment:
+      LLM_BASE_URL: http://llm:8000
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?OPENROUTER_API_KEY is required}
+      VERIFIER_MODEL: ${VERIFIER_MODEL:-typesafe/jev-1.14}
+      AWS_PROFILE: ${POLLER_AWS_PROFILE:-scrolit-poller}
+      AWS_REGION: ap-northeast-2
+    volumes:
+      - ${HOME}/.aws:/root/.aws:ro
+    # Lets a summary in progress finish after docker compose stop.
+    stop_grace_period: 2m
+    # The poller retries SQS errors itself; this brings it back after any
+    # other crash. A message being handled then comes back after its
+    # visibility timeout.
+    restart: unless-stopped

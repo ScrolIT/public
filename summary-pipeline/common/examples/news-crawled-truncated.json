@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "article_id": "067de859ac092faf464a59d63ada052c6967acdf34615deb55f1bb69ac150441",
+  "url": "https://deepmind.google/discover/blog/some-long-report/",
+  "source": {
+    "site_name": "DeepMind",
+    "feed_url": "https://deepmind.google/blog/rss.xml"
+  },
+  "title": "Some long report",
+  "author": "Jane Doe",
+  "published_at": "2026-10-22T15:30:00Z",
+  "crawled_at": "2026-10-24T03:05:40Z",
+  "content": {
+    "text": "First paragraph of a very long report. (shortened in this example)",
+    "char_count": 80000,
+    "truncated": true,
+    "original_char_count": 134512
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"cd \\\"/Users/jinhakim/konkuk_2026-2/졸업프로젝트/scrollhaejo/frontend-prototype\\\" && for f in src/components/ui/TabBar src/components/ui/ToastHost src/features/feed/FeedPage src/features/glossary...",
+  "error": "Exit code 1\nsrc/components/ui/TabBar.tsx\nsrc/components/ui/ToastHost.tsx\nsrc/features/feed/FeedPage.tsx\nsrc/features/glossary/GlossaryPage.tsx\nsrc/features/library/LibraryPage.tsx\nsrc/features/onboarding/OnboardingPage.tsx\nsrc/features/profile/ProfilePage.tsx\nsrc/stores/userStore.ts",
+  "timestamp": "2026-09-14T03:29:54.435Z",
+  "retry_count": 1
+}

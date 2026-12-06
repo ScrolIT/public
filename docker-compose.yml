@@ -1,0 +1,55 @@
+# 로컬 개발과 dev 서버 배포가 같이 쓴다. 기본값은 로컬 기준이고, 서버에서는
+# scripts/dev-backend.sh 가 아래 변수를 export 해서 덮어쓴다.
+#   BACKEND_IMAGE   : 서버는 빌드하지 않고 ECR 이미지를 받는다
+#   RESTART_POLICY  : 서버는 재부팅 뒤에도 다시 뜨도록 unless-stopped
+#   POSTGRES_VOLUME : 서버는 docker run 시절부터 쓰던 볼륨을 그대로 쓴다
+#   POSTGRES_PORT   : 서버는 127.0.0.1 에만 바인딩한다
+name: scrollhaejo
+
+services:
+  db:
+    image: postgres:17
+    container_name: scrollhaejo-db
+    restart: ${RESTART_POLICY:-no}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-scrollhaejo}
+      POSTGRES_USER: ${POSTGRES_USER:-scrollhaejo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scrollhaejo}
+    ports:
+      # 컨테이너 밖(IDE, psql, gradlew bootRun)에서도 붙을 수 있게 열어둔다.
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - scrollhaejo-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-scrollhaejo} -d ${POSTGRES_DB:-scrollhaejo}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    # 로컬은 build 로 만든 이미지에 이 이름을 붙이고, 서버는 이 이름으로 pull 한다.
+    image: ${BACKEND_IMAGE:-scrollhaejo-backend}
+    build:
+      context: ./backend
+    container_name: scrollhaejo-backend
+    restart: ${RESTART_POLICY:-no}
+    depends_on:
+      db:
+        # DB 가 실제로 쿼리를 받을 수 있을 때까지 기다린다. Flyway 가 먼저 뜨면 기동이 깨진다.
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-scrollhaejo}
+      DB_USERNAME: ${POSTGRES_USER:-scrollhaejo}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-scrollhaejo}
+      # 내부 저장 API(/internal/news) 공유 토큰. 로컬은 INTERNAL_API_TOKEN 에 아무 값이나 준다.
+      # 서버는 scripts/dev-backend.sh 가 SSM 파라미터 이름을 주고, 백엔드가 인스턴스 역할로 값을 읽는다.
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
+      INTERNAL_API_TOKEN_PARAMETER: ${INTERNAL_API_TOKEN_PARAMETER:-}
+      AWS_REGION: ${AWS_REGION:-ap-northeast-2}
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+
+volumes:
+  scrollhaejo-postgres-data:
+    # 기본값은 compose 가 name 없이 만들던 이름과 같아서 기존 로컬 볼륨을 그대로 쓴다.
+    name: ${POSTGRES_VOLUME:-scrollhaejo_scrollhaejo-postgres-data}
