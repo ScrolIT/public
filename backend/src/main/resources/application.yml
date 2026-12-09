@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: scrollhaejo-backend
+
+  datasource:
+    # 기본값은 로컬 실행(./gradlew bootRun)용. 컨테이너로 띄울 때는 compose 가 DB_URL 을 덮어쓴다.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/scrollhaejo}
+    username: ${DB_USERNAME:scrollhaejo}
+    password: ${DB_PASSWORD:scrollhaejo}
+
+  jpa:
+    hibernate:
+      # 스키마는 Flyway 가 소유한다. 엔티티와 어긋나면 기동 단계에서 바로 실패시킨다.
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+jwt:
+  # 로컬 개발용 기본값. dev/운영 서버에서는 반드시 JWT_SECRET 으로 덮어쓴다 (32바이트 이상).
+  secret: ${JWT_SECRET:local-dev-only-secret-change-me-0123456789abcdef}
+  access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:1h}
+
+# 내부 API(/internal/**, 요약 결과 저장) 공유 토큰. 헤더 X-Internal-Token 으로 받는다.
+# 로컬은 INTERNAL_API_TOKEN 에 아무 값이나 주면 되고, dev 서버는 SSM 파라미터 이름을 준다.
+# 둘 다 없으면 /internal/** 와 /api/health/news-store 가 503 을 준다.
+internal-api:
+  token: ${INTERNAL_API_TOKEN:}
+  token-parameter: ${INTERNAL_API_TOKEN_PARAMETER:}
+  region: ${AWS_REGION:ap-northeast-2}
+
+# 피드 개인화(docs/recommendation-design.md). 튜닝값(r, T, 신호 점수 등)은 여기가 아니라
+# DB 의 recommendation_param_set 에 버전을 붙여 둔다. 여기는 저장된 벡터와 묶인 임베딩 설정만 둔다.
+# OPENAI_API_KEY 가 없으면 임베딩 채우기가 돌지 않고, 피드는 최신 기사 위주로 대체 동작한다.
+recommendation:
+  embedding:
+    api-key: ${OPENAI_API_KEY:}
+    model: ${EMBEDDING_MODEL:text-embedding-3-small}
+    batch-size: 50
+    interval: 1m
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.hibernate.SQL: debug

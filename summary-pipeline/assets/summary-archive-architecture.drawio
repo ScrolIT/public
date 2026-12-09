@@ -1,0 +1,174 @@
+<mxfile host="Electron" compressed="false" pages="1">
+  <diagram id="pr65-summary-archive" name="#63 요약 분석 데이터 S3·Athena 아키텍처">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1350" pageHeight="516" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="요약 분석 데이터 S3 · Athena 적재 및 조회 구조 (#63)" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Apple SD Gothic Neo;fontSize=16;fontStyle=1;fontColor=#232F3E;" vertex="1">
+          <mxGeometry x="24" y="10" width="520" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- Local GPU Host group -->
+        <mxCell id="local-host" value="로컬 GPU 호스트" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_on_premise;strokeColor=#5A6B7C;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;fontFamily=Apple SD Gothic Neo;" vertex="1">
+          <mxGeometry x="24" y="48" width="248" height="192" as="geometry" />
+        </mxCell>
+
+        <mxCell id="llama-server" value="llama-server&lt;br&gt;(gemma-4 Q6_K)" parent="local-host" style="shape=image;imageAspect=1;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;strokeColor=none;fillColor=none;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MiIgaGVpZ2h0PSI1MiIgdmlld0JveD0iMCAwIDUyIDUyIj48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSI2IiBmaWxsPSIjMzM0MTU1Ii8+PHJlY3QgeD0iMTUiIHk9IjE1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMi4yIi8+PHJlY3QgeD0iMjEiIHk9IjIxIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHJ4PSIxIiBmaWxsPSIjMzhCREY4Ii8+PHBhdGggZD0iTTIwIDE1di01TTMyIDE1di01TTIwIDM3djVNMzIgMzd2NU0xNSAyMGgtNU0xNSAzMmgtNU0zNyAyMGg1TTM3IDMyaDUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==;fontFamily=Apple SD Gothic Neo;fontSize=12;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;" vertex="1">
+          <mxGeometry x="28" y="66" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="poller" value="poller&lt;br&gt;(v3 요약·검증)" parent="local-host" style="shape=image;imageAspect=1;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;strokeColor=none;fillColor=none;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MiIgaGVpZ2h0PSI1MiIgdmlld0JveD0iMCAwIDUyIDUyIj48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSI2IiBmaWxsPSIjMEY3NjZFIi8+PHBhdGggZD0iTTE0IDIwaDE4TTMyIDIwdi00bDYgNS41LTYgNS41di00TTE0IDMyaDEyTTI2IDMybC00LTRNMjYgMzJsLTQgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTMzIDMybDMgMyA2LTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk5RjZFNCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==;fontFamily=Apple SD Gothic Neo;fontSize=12;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;" vertex="1">
+          <mxGeometry x="158" y="66" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="poller-llama" parent="local-host" value="최대 3회" style="endArrow=classic;startArrow=classic;html=1;rounded=0;endSize=4;startSize=4;startFill=1;endFill=1;strokeColor=#232F3E;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="poller" target="llama-server">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- External Verifier: OpenRouter Jev -->
+        <mxCell id="jev" value="OpenRouter&lt;br&gt;Jev (3줄 점수)" parent="1" style="shape=image;imageAspect=1;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;strokeColor=none;fillColor=none;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MiIgaGVpZ2h0PSI1MiIgdmlld0JveD0iMCAwIDUyIDUyIj48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSI2IiBmaWxsPSIjNDMzOENBIi8+PHBhdGggZD0iTTI2IDEybDEyIDV2OGMwIDguMi01LjIgMTQuMy0xMiAxNy02LjgtMi43LTEyLTguOC0xMi0xN3YtOGwxMi01eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMSAyNmwzLjUgMy41IDctNy41IiBmaWxsPSJub25lIiBzdHJva2U9IiNBNUI0RkMiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=;fontFamily=Apple SD Gothic Neo;fontSize=12;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;" vertex="1">
+          <mxGeometry x="182" y="302" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="poller-jev" parent="1" value="시도별 검증" style="endArrow=classic;startArrow=classic;html=1;rounded=0;endSize=4;startSize=4;startFill=1;endFill=1;strokeColor=#232F3E;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.82;entryX=1;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" edge="1" source="poller" target="jev">
+          <mxGeometry x="0.32" y="34" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="256" y="157" />
+              <mxPoint x="256" y="328" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- AWS Cloud group -->
+        <mxCell id="cloud" value="AWS Cloud (ap-northeast-2)" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;fontFamily=Apple SD Gothic Neo;" vertex="1">
+          <mxGeometry x="348" y="48" width="852" height="444" as="geometry" />
+        </mxCell>
+
+        <!-- Row 1 inside AWS Cloud: SQS -> Lambda -> CloudFront -> EC2 -->
+        <mxCell id="news-summarized" value="news-summarized&lt;br&gt;(SQS)" parent="cloud" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;fontFamily=Apple SD Gothic Neo;fontSize=12;labelBackgroundColor=#FFFFFF;" vertex="1">
+          <mxGeometry x="44" y="66" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="news-store" value="news-store&lt;br&gt;(storer Lambda)" parent="cloud" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fontFamily=Apple SD Gothic Neo;fontSize=12;labelBackgroundColor=#FFFFFF;" vertex="1">
+          <mxGeometry x="234" y="66" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cloudfront" value="CloudFront" parent="cloud" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;fontFamily=Apple SD Gothic Neo;fontSize=12;labelBackgroundColor=#FFFFFF;" vertex="1">
+          <mxGeometry x="514" y="66" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ec2-backend" value="EC2 dev&lt;br&gt;Spring Boot · PostgreSQL&lt;br&gt;(news_card 저장)" parent="cloud" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fontFamily=Apple SD Gothic Neo;fontSize=12;labelBackgroundColor=#FFFFFF;" vertex="1">
+          <mxGeometry x="718" y="66" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- Row 2 inside AWS Cloud: S3 Archive <-> Athena, and Glue Data Catalog below -->
+        <mxCell id="s3-archive" value="S3 아카이브&lt;br&gt;summarized/v3/dt=.../&lt;br&gt;athena-results/ (30일)" parent="cloud" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;fontFamily=Apple SD Gothic Neo;fontSize=12;labelBackgroundColor=#FFFFFF;" vertex="1">
+          <mxGeometry x="348" y="216" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="athena" value="Amazon Athena&lt;br&gt;작업 그룹 (스캔 상한 1 GiB)" parent="cloud" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.athena;fontFamily=Apple SD Gothic Neo;fontSize=12;labelBackgroundColor=#FFFFFF;" vertex="1">
+          <mxGeometry x="718" y="216" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="glue-catalog" value="Glue Data Catalog&lt;br&gt;summarized_v3 (JsonSerDe)" parent="cloud" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.glue_data_catalog;fontFamily=Apple SD Gothic Neo;fontSize=12;labelBackgroundColor=#FFFFFF;" vertex="1">
+          <mxGeometry x="533" y="340" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- Edge: poller -> news-summarized -->
+        <mxCell id="poller-sqs" parent="1" value="v3 메시지&lt;br&gt;(+ analysis)" style="endArrow=classic;startArrow=none;html=1;rounded=0;endSize=4;startFill=0;endFill=1;strokeColor=#232F3E;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=12;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="poller" target="news-summarized">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge: news-summarized -> news-store -->
+        <mxCell id="sqs-storer" parent="cloud" value="Event source mapping" style="endArrow=classic;startArrow=none;html=1;rounded=0;endSize=4;startFill=0;endFill=1;strokeColor=#232F3E;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=12;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="news-summarized" target="news-store">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge: news-store <-> CloudFront -->
+        <mxCell id="storer-cf-req" parent="cloud" value="① POST /internal/news" style="endArrow=classic;startArrow=none;html=1;rounded=0;endSize=4;startFill=0;endFill=1;strokeColor=#232F3E;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=12;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.28;entryX=0;entryY=0.28;" edge="1" source="news-store" target="cloudfront">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="cf-storer-res" parent="cloud" value="201/200 {&quot;id&quot;: news_card_id}" style="endArrow=classic;startArrow=none;html=1;rounded=0;endSize=4;startFill=0;endFill=1;dashed=1;dashPattern=4 3;strokeColor=#475569;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=11;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.68;entryX=1;entryY=0.68;" edge="1" source="cloudfront" target="news-store">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge: CloudFront -> EC2 Backend -->
+        <mxCell id="cf-ec2" parent="cloud" value="analysis 무시" style="endArrow=classic;startArrow=classic;html=1;rounded=0;endSize=4;startSize=4;startFill=1;endFill=1;strokeColor=#232F3E;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=12;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="cloudfront" target="ec2-backend">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edge: news-store -> S3 Archive (Step 2) -->
+        <mxCell id="storer-s3" parent="cloud" value="② NDJSON PutObject&lt;br&gt;(실패 시 SQS 재시도)" style="endArrow=classic;startArrow=none;html=1;rounded=0;endSize=4;startFill=0;endFill=1;strokeColor=#232F3E;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=12;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.92;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" edge="1" source="news-store" target="s3-archive">
+          <mxGeometry x="0.16" y="-76" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="322" y="114" />
+              <mxPoint x="322" y="242" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edges: Athena <-> S3 Archive -->
+        <mxCell id="athena-s3-read" parent="cloud" value="SQL 조회 (summarized/v3/)" style="endArrow=classic;startArrow=none;html=1;rounded=0;endSize=4;startFill=0;endFill=1;strokeColor=#232F3E;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=12;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.28;entryX=1;entryY=0.28;" edge="1" source="athena" target="s3-archive">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="athena-s3-result" parent="cloud" value="쿼리 결과 저장 (athena-results/)" style="endArrow=classic;startArrow=none;html=1;rounded=0;endSize=4;startFill=0;endFill=1;dashed=1;dashPattern=4 3;strokeColor=#475569;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=11;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.62;entryX=1;entryY=0.62;" edge="1" source="athena" target="s3-archive">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Edges: Athena -> Glue -> S3 (routed cleanly outside both labels) -->
+        <mxCell id="athena-glue" parent="cloud" value="스키마 조회" style="endArrow=classic;startArrow=none;html=1;rounded=0;endSize=4;startFill=0;endFill=1;dashed=1;dashPattern=4 3;strokeColor=#6B21A8;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=11;fontColor=#6B21A8;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.92;entryX=1;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" edge="1" source="athena" target="glue-catalog">
+          <mxGeometry x="0.38" y="38" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="646" y="264" />
+              <mxPoint x="646" y="366" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="glue-s3" parent="cloud" value="dt partition projection" style="endArrow=classic;startArrow=none;html=1;rounded=0;endSize=4;startFill=0;endFill=1;dashed=1;dashPattern=4 3;strokeColor=#6B21A8;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=11;fontColor=#6B21A8;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.92;edgeStyle=orthogonalEdgeStyle;" edge="1" source="glue-catalog" target="s3-archive">
+          <mxGeometry x="-0.45" y="18" relative="1" as="geometry">
+            <mxPoint x="-34" y="0" as="offset" />
+            <Array as="points">
+              <mxPoint x="466" y="366" />
+              <mxPoint x="466" y="264" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Analyst (outside AWS Cloud) -->
+        <mxCell id="analyst" value="분석가" parent="1" style="shape=image;imageAspect=1;aspect=fixed;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;strokeColor=none;fillColor=none;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MiIgaGVpZ2h0PSI1MiIgdmlld0JveD0iMCAwIDUyIDUyIj48Y2lyY2xlIGN4PSIyNiIgY3k9IjE3IiByPSI4IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMzJGM0UiIHN0cm9rZS13aWR0aD0iMi40Ii8+PHBhdGggZD0iTTEwIDQ0YzAtOC44IDcuMi0xNSAxNi0xNXMxNiA2LjIgMTYgMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIzMkYzRSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==;fontFamily=Apple SD Gothic Neo;fontSize=12;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;" vertex="1">
+          <mxGeometry x="1272" y="264" width="52" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="analyst-athena" parent="1" value="SQL 분석" style="endArrow=classic;startArrow=none;html=1;rounded=0;endSize=4;startFill=0;endFill=1;strokeColor=#232F3E;strokeWidth=1.1;fontFamily=Apple SD Gothic Neo;fontSize=12;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" source="analyst" target="athena">
+          <mxGeometry x="-0.45" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

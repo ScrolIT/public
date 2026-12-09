@@ -1,0 +1,10 @@
+# Shared S3 backend settings for bootstrap/ and dev/.
+#
+# Copy this file to backend.hcl and fill in the account ID. Git ignores
+# backend.hcl so the account ID stays out of the repository. Only the bucket
+# is set here; key, region, encrypt and use_lockfile are in each versions.tf.
+#
+#   cp backend.hcl.example backend.hcl
+#   cd bootstrap   # or dev
+#   terraform init -backend-config=../backend.hcl
+bucket = "scrolit-tfstate-bucket-<account-id>-ap-northeast-2-an"
