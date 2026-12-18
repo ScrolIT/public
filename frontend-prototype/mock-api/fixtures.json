@@ -1,0 +1,909 @@
+{
+  "cards": [
+    {
+      "cardId": 1,
+      "category": "ai",
+      "title": "오픈AI, 추론 특화 GPT-5.2 공개… 성능·가격 다 잡았다",
+      "imageUrl": "https://picsum.photos/seed/scrolit-1/720/1280",
+      "summary": [
+        "주요 벤치마크에서 이전 모델 대비 평균 30% 높은 점수를 기록했다.",
+        "컨텍스트 윈도우가 200만 토큰으로 늘어 장문 문서 분석이 가능해졌다.",
+        "API 가격은 절반으로 인하돼 개발사들의 도입 부담이 크게 줄었다."
+      ],
+      "verification": "verified",
+      "publishedAt": "2026-07-07T02:30:00+09:00",
+      "likeCount": 4820,
+      "isLiked": false,
+      "isBookmarked": false,
+      "impacts": {
+        "developer": "API 단가가 절반이라 기존 파이프라인의 모델 교체만으로 운영비를 크게 줄일 수 있어요. 긴 컨텍스트 덕분에 청킹·요약 등 전처리 코드를 걷어낼 수 있는지 먼저 검토해 볼 만해요.",
+        "it_professional": "AI 기능의 원가 구조가 달라지는 소식이에요. 기획 중인 서비스의 AI 기능 견적을 다시 산정하면 예산 대비 더 공격적인 기능 설계가 가능해져요.",
+        "student": "무료·저가 티어로도 최신 모델을 쓸 수 있게 되는 흐름이에요. 포트폴리오 프로젝트에 최신 모델 API를 부담 없이 붙여볼 좋은 타이밍이에요."
+      },
+      "sources": [
+        {
+          "id": 1,
+          "linkType": "original",
+          "sourceType": "news",
+          "title": "오픈AI, 추론 특화 GPT-5.2 공개… 성능·가격 다 잡았다",
+          "publisher": "IT 뉴스",
+          "url": "https://example.com/news/1",
+          "verifiedFact": null
+        },
+        {
+          "id": 2,
+          "linkType": "primary_source",
+          "sourceType": "blog",
+          "title": "Introducing GPT-5.2",
+          "publisher": "OpenAI 공식 블로그",
+          "url": "https://openai.com/blog",
+          "verifiedFact": "주요 벤치마크에서 이전 모델 대비 평균 30% 높은 점수를 기록했다."
+        },
+        {
+          "id": 3,
+          "linkType": "reference",
+          "sourceType": "paper",
+          "title": "GPT-5.2 System Card",
+          "publisher": "arXiv",
+          "url": "https://arxiv.org",
+          "verifiedFact": null
+        },
+        {
+          "id": 4,
+          "linkType": "reference",
+          "sourceType": "docs",
+          "title": "API Pricing",
+          "publisher": "OpenAI Docs",
+          "url": "https://platform.openai.com/docs",
+          "verifiedFact": null
+        }
+      ],
+      "termIds": [
+        11,
+        3,
+        13
+      ]
+    },
+    {
+      "cardId": 2,
+      "category": "dev",
+      "title": "리액트 컴파일러 1.0 정식 출시, 수동 최적화 시대의 끝",
+      "imageUrl": "https://picsum.photos/seed/scrolit-2/720/1280",
+      "summary": [
+        "컴파일러가 코드를 자동 최적화해 memo 같은 수동 튜닝이 사실상 불필요해졌다.",
+        "메타 내부 서비스 적용 결과 초기 로딩 속도가 평균 12% 개선됐다.",
+        "기존 프레임워크 프로젝트에도 설정 한 줄로 점진 도입할 수 있다."
+      ],
+      "verification": "verified",
+      "publishedAt": "2026-07-06T18:00:00+09:00",
+      "likeCount": 3105,
+      "isLiked": false,
+      "isBookmarked": false,
+      "impacts": {
+        "developer": "useMemo·useCallback 위주의 성능 튜닝 관행이 바뀌어요. 신규 프로젝트는 컴파일러를 켜는 걸 기본값으로 두고, 기존 코드의 수동 메모이제이션은 점진적으로 걷어내는 전략이 좋아요.",
+        "it_professional": "프론트엔드 성능 개선 작업의 공수가 줄어드는 변화예요. 개발팀 일정 산정 시 “성능 최적화” 항목의 비중이 과거보다 작아질 수 있다는 점을 참고하세요.",
+        "student": "리액트 학습 커리큘럼이 바뀌는 지점이에요. 면접에서 “컴파일러 시대에 memo가 왜 필요 없어졌는지” 원리를 설명할 수 있으면 큰 차별점이 돼요."
+      },
+      "sources": [
+        {
+          "id": 5,
+          "linkType": "original",
+          "sourceType": "news",
+          "title": "리액트 컴파일러 1.0 정식 출시, 수동 최적화 시대의 끝",
+          "publisher": "IT 뉴스",
+          "url": "https://example.com/news/2",
+          "verifiedFact": null
+        },
+        {
+          "id": 6,
+          "linkType": "primary_source",
+          "sourceType": "blog",
+          "title": "React Compiler 1.0",
+          "publisher": "React 공식 블로그",
+          "url": "https://react.dev/blog",
+          "verifiedFact": "컴파일러가 코드를 자동 최적화해 memo 같은 수동 튜닝이 사실상 불필요해졌다."
+        },
+        {
+          "id": 7,
+          "linkType": "reference",
+          "sourceType": "github",
+          "title": "react-compiler v1.0.0 Release",
+          "publisher": "GitHub Releases",
+          "url": "https://github.com/facebook/react/releases",
+          "verifiedFact": null
+        }
+      ],
+      "termIds": [
+        15,
+        14
+      ]
+    },
+    {
+      "cardId": 3,
+      "category": "policy",
+      "title": "AI 기본법 시행령 확정… 내년 1월부터 단계 적용",
+      "imageUrl": "https://picsum.photos/seed/scrolit-3/720/1280",
+      "summary": [
+        "고영향 AI 사업자에게 위험성 평가와 안전성 검사가 의무화된다.",
+        "딥페이크 등 악용 피해에는 징벌적 손해배상이 적용된다.",
+        "스타트업에는 2년의 유예 기간을 두어 초기 부담을 완화했다."
+      ],
+      "verification": "verified",
+      "publishedAt": "2026-07-06T09:10:00+09:00",
+      "likeCount": 1874,
+      "isLiked": false,
+      "isBookmarked": false,
+      "impacts": {
+        "developer": "채용·금융·의료 도메인 서비스를 만든다면 위험성 평가 문서화가 개발 프로세스에 들어와요. 모델 로깅·설명 가능성 확보를 아키텍처 단계에서 미리 설계해 두는 게 안전해요.",
+        "it_professional": "컴플라이언스 체크리스트가 하나 늘어나요. 자사 서비스가 고영향 AI에 해당하는지 분류 기준을 확인하고, 법무·보안팀과 대응 일정을 잡아두는 것이 좋아요.",
+        "student": "AI 윤리·규제 지식이 실무 역량이 되는 신호예요. 관련 직무(AI 정책, 신뢰성 엔지니어링) 채용이 늘어날 가능성이 높아 스펙 방향을 잡는 데 참고할 만해요."
+      },
+      "sources": [
+        {
+          "id": 8,
+          "linkType": "original",
+          "sourceType": "news",
+          "title": "AI 기본법 시행령 확정… 내년 1월부터 단계 적용",
+          "publisher": "IT 뉴스",
+          "url": "https://example.com/news/3",
+          "verifiedFact": null
+        },
+        {
+          "id": 9,
+          "linkType": "primary_source",
+          "sourceType": "docs",
+          "title": "AI 기본법 시행령 제정안 보도자료",
+          "publisher": "과학기술정보통신부",
+          "url": "https://www.msit.go.kr",
+          "verifiedFact": "고영향 AI 사업자에게 위험성 평가와 안전성 검사가 의무화된다."
+        },
+        {
+          "id": 10,
+          "linkType": "reference",
+          "sourceType": "news",
+          "title": "시행령 해설 기사",
+          "publisher": "전자신문",
+          "url": "https://www.etnews.com",
+          "verifiedFact": null
+        }
+      ],
+      "termIds": [
+        33,
+        34
+      ]
+    },
+    {
+      "cardId": 4,
+      "category": "security",
+      "title": "인기 npm 패키지 또 탈취… 900만 다운로드 버전 감염",
+      "imageUrl": "https://picsum.photos/seed/scrolit-4/720/1280",
+      "summary": [
+        "패키지 매니저 npm의 인기 라이브러리가 공급망 공격에 노출됐다.",
+        "탈취된 메인테이너 계정으로 악성 코드가 담긴 버전이 배포됐다.",
+        "재단은 핵심 패키지 관리자 전원에게 2단계 인증을 의무화하기로 했다."
+      ],
+      "verification": "partial",
+      "publishedAt": "2026-07-05T21:40:00+09:00",
+      "likeCount": 2691,
+      "isLiked": false,
+      "isBookmarked": false,
+      "impacts": {
+        "developer": "지금 바로 lockfile에서 감염 버전이 잡히는지 확인하세요. 의존성 버전 고정과 CI 단계의 취약점 스캔(예: npm audit, Socket)을 파이프라인 기본값으로 넣는 계기로 삼으면 좋아요.",
+        "it_professional": "우리 서비스가 쓰는 외부 코드가 오염될 수 있다는 사례예요. 개발팀에 의존성 점검 현황을 확인 요청하고, 보안 사고 대응 절차에 “공급망” 항목이 있는지 살펴보세요.",
+        "student": "오픈소스를 그냥 받아 쓰면 안 되는 이유를 보여주는 사건이에요. 팀 프로젝트에서도 패키지 버전 고정과 2단계 인증 설정을 습관으로 만들어 두면 좋아요."
+      },
+      "sources": [
+        {
+          "id": 11,
+          "linkType": "original",
+          "sourceType": "news",
+          "title": "인기 npm 패키지 또 탈취… 900만 다운로드 버전 감염",
+          "publisher": "IT 뉴스",
+          "url": "https://example.com/news/4",
+          "verifiedFact": null
+        },
+        {
+          "id": 12,
+          "linkType": "primary_source",
+          "sourceType": "github",
+          "title": "GHSA 보안 권고문",
+          "publisher": "GitHub Advisory",
+          "url": "https://github.com/advisories",
+          "verifiedFact": "패키지 매니저 npm의 인기 라이브러리가 공급망 공격에 노출됐다."
+        },
+        {
+          "id": 13,
+          "linkType": "reference",
+          "sourceType": "blog",
+          "title": "침해 사고 분석 리포트",
+          "publisher": "Socket Security",
+          "url": "https://socket.dev/blog",
+          "verifiedFact": null
+        }
+      ],
+      "termIds": [
+        18,
+        28,
+        29
+      ]
+    },
+    {
+      "cardId": 5,
+      "category": "tech",
+      "title": "삼성 2나노 양산 시작… TSMC와 초미세 공정 전면전",
+      "imageUrl": "https://picsum.photos/seed/scrolit-5/720/1280",
+      "summary": [
+        "2나노 공정 기반 모바일 칩 양산이 국내 최초로 시작됐다.",
+        "차세대 GAA 구조를 적용해 전력 효율이 25% 개선됐다.",
+        "대형 고객사 확보가 파운드리 점유율 반등의 관건으로 꼽힌다."
+      ],
+      "verification": "verified",
+      "publishedAt": "2026-07-05T08:00:00+09:00",
+      "likeCount": 1543,
+      "isLiked": false,
+      "isBookmarked": false,
+      "impacts": {
+        "developer": "차기 플래그십 기기의 연산 여력이 커진다는 뜻이에요. 온디바이스 AI·고성능 모바일 앱을 만든다면 내년 타깃 기기의 성능 기준선을 한 단계 올려 잡아도 좋아요.",
+        "it_professional": "반도체 공급망과 부품 단가에 영향을 주는 뉴스예요. 하드웨어가 얽힌 사업이라면 차세대 칩 로드맵을 조달 계획에 반영할 시점이에요.",
+        "student": "반도체 업계 취업을 본다면 GAA·초미세 공정은 면접 단골 주제예요. 파운드리 경쟁 구도(삼성 vs TSMC)를 자기 언어로 정리해 두면 좋아요."
+      },
+      "sources": [
+        {
+          "id": 14,
+          "linkType": "original",
+          "sourceType": "news",
+          "title": "삼성 2나노 양산 시작… TSMC와 초미세 공정 전면전",
+          "publisher": "IT 뉴스",
+          "url": "https://example.com/news/5",
+          "verifiedFact": null
+        },
+        {
+          "id": 15,
+          "linkType": "primary_source",
+          "sourceType": "blog",
+          "title": "2나노 공정 양산 발표",
+          "publisher": "삼성전자 뉴스룸",
+          "url": "https://news.samsung.com/kr",
+          "verifiedFact": "2나노 공정 기반 모바일 칩 양산이 국내 최초로 시작됐다."
+        },
+        {
+          "id": 16,
+          "linkType": "reference",
+          "sourceType": "news",
+          "title": "파운드리 점유율 분석",
+          "publisher": "트렌드포스",
+          "url": "https://www.trendforce.com",
+          "verifiedFact": null
+        }
+      ],
+      "termIds": [
+        24,
+        25,
+        23
+      ]
+    },
+    {
+      "cardId": 6,
+      "category": "ai",
+      "title": "메타, 라마 4 공개… ‘조건부 오픈소스’ 논쟁 재점화",
+      "imageUrl": "https://picsum.photos/seed/scrolit-6/720/1280",
+      "summary": [
+        "4천억 파라미터 모델의 가중치가 무료로 공개됐다.",
+        "월 사용자 7억 이상 기업은 별도 계약이 필요한 라이선스 조건이 붙었다.",
+        "완전한 오픈소스로 볼 수 있는지 커뮤니티 논쟁이 이어지고 있다."
+      ],
+      "verification": "verified",
+      "publishedAt": "2026-07-04T23:00:00+09:00",
+      "likeCount": 3877,
+      "isLiked": false,
+      "isBookmarked": false,
+      "impacts": {
+        "developer": "자체 서버에서 GPT급 모델을 무료로 돌릴 선택지가 생겼어요. 다만 라이선스 조항(사용자 수 제한, 파생 모델 조건)을 반드시 읽고 도입하세요.",
+        "it_professional": "외부 API 대신 자체 호스팅 AI라는 옵션이 현실화됐어요. 데이터가 밖으로 나가면 안 되는 업무라면 도입 검토 가치가 충분해요. 인프라 비용 견적이 관건이에요.",
+        "student": "최상급 모델을 직접 내려받아 실험할 수 있는 기회예요. 파인튜닝 프로젝트를 포트폴리오로 만들기에 지금이 가장 좋은 시기예요."
+      },
+      "sources": [
+        {
+          "id": 17,
+          "linkType": "original",
+          "sourceType": "news",
+          "title": "메타, 라마 4 공개… ‘조건부 오픈소스’ 논쟁 재점화",
+          "publisher": "IT 뉴스",
+          "url": "https://example.com/news/6",
+          "verifiedFact": null
+        },
+        {
+          "id": 18,
+          "linkType": "primary_source",
+          "sourceType": "blog",
+          "title": "Llama 4 발표문",
+          "publisher": "Meta AI 블로그",
+          "url": "https://ai.meta.com/blog",
+          "verifiedFact": "4천억 파라미터 모델의 가중치가 무료로 공개됐다."
+        },
+        {
+          "id": 19,
+          "linkType": "reference",
+          "sourceType": "github",
+          "title": "Llama 4 모델 카드·라이선스",
+          "publisher": "GitHub",
+          "url": "https://github.com/meta-llama",
+          "verifiedFact": null
+        }
+      ],
+      "termIds": [
+        4,
+        5,
+        20,
+        19
+      ]
+    },
+    {
+      "cardId": 7,
+      "category": "ai",
+      "title": "클로드 코딩 에이전트, 사람 없이 하루 종일 일한다",
+      "imageUrl": "https://picsum.photos/seed/scrolit-7/720/1280",
+      "summary": [
+        "새 AI 에이전트 모드는 개입 없이 수 시간짜리 개발 작업을 스스로 수행한다.",
+        "MCP 표준으로 사내 도구와 데이터베이스에 바로 연결할 수 있다.",
+        "실사용 벤치마크에서 사람 리뷰 통과율 72%를 기록했다."
+      ],
+      "verification": "verified",
+      "publishedAt": "2026-07-04T10:30:00+09:00",
+      "likeCount": 5214,
+      "isLiked": false,
+      "isBookmarked": false,
+      "impacts": {
+        "developer": "단순 구현보다 “에이전트에게 일을 잘 시키는 능력”이 생산성을 가르게 돼요. 작업을 검증 가능한 단위로 쪼개고 리뷰 기준을 명확히 하는 습관이 앞으로의 핵심 역량이에요.",
+        "it_professional": "개발 외주·내부 개발의 속도와 비용 구조가 바뀔 수 있어요. 소규모 기능 개선은 에이전트+개발자 리뷰 조합으로 처리하는 팀이 늘어날 전망이에요.",
+        "student": "“코딩 자체”보다 설계·검증 능력의 가치가 커지는 흐름이에요. 에이전트 도구를 직접 써본 경험은 인턴·신입 지원에서 강력한 어필 포인트가 돼요."
+      },
+      "sources": [
+        {
+          "id": 20,
+          "linkType": "original",
+          "sourceType": "news",
+          "title": "클로드 코딩 에이전트, 사람 없이 하루 종일 일한다",
+          "publisher": "IT 뉴스",
+          "url": "https://example.com/news/7",
+          "verifiedFact": null
+        },
+        {
+          "id": 21,
+          "linkType": "primary_source",
+          "sourceType": "blog",
+          "title": "에이전트 모드 발표",
+          "publisher": "Anthropic 공식 블로그",
+          "url": "https://www.anthropic.com/news",
+          "verifiedFact": "새 AI 에이전트 모드는 개입 없이 수 시간짜리 개발 작업을 스스로 수행한다."
+        },
+        {
+          "id": 22,
+          "linkType": "reference",
+          "sourceType": "paper",
+          "title": "에이전트 평가 기술 리포트",
+          "publisher": "Anthropic Research",
+          "url": "https://www.anthropic.com/research",
+          "verifiedFact": null
+        }
+      ],
+      "termIds": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "cardId": 8,
+      "category": "security",
+      "title": "패스워드의 종말? 국내 주요 은행 절반이 패스키 도입",
+      "imageUrl": "https://picsum.photos/seed/scrolit-8/720/1280",
+      "summary": [
+        "패스키 로그인이 주요 은행 앱의 절반에 적용됐다.",
+        "생체 인증 기반이라 피싱으로 훔칠 비밀번호 자체가 없다.",
+        "금융 당국은 내년 보안 가이드라인에 패스키 권고안을 담을 예정이다."
+      ],
+      "verification": "partial",
+      "publishedAt": "2026-07-03T15:20:00+09:00",
+      "likeCount": 987,
+      "isLiked": false,
+      "isBookmarked": false,
+      "impacts": {
+        "developer": "로그인 구현의 기본값이 바뀌는 중이에요. WebAuthn API 기반 패스키 플로우를 한 번 구현해 보면, 비밀번호+SMS 조합 대비 UX와 보안 모두 잡을 수 있어요.",
+        "it_professional": "고객 인증 UX를 개선할 기회예요. 가입 이탈률이 높은 서비스라면 패스키 도입 효과(로그인 성공률, CS 감소)를 벤치마킹해 보세요.",
+        "student": "“비밀번호 없는 로그인”의 원리를 설명할 수 있으면 보안 기초가 탄탄하다는 인상을 줘요. 개인 프로젝트에 패스키 로그인을 붙여보는 것도 추천해요."
+      },
+      "sources": [
+        {
+          "id": 23,
+          "linkType": "original",
+          "sourceType": "news",
+          "title": "패스워드의 종말? 국내 주요 은행 절반이 패스키 도입",
+          "publisher": "IT 뉴스",
+          "url": "https://example.com/news/8",
+          "verifiedFact": null
+        },
+        {
+          "id": 24,
+          "linkType": "primary_source",
+          "sourceType": "docs",
+          "title": "Passkeys 기술 표준",
+          "publisher": "FIDO Alliance",
+          "url": "https://fidoalliance.org",
+          "verifiedFact": "패스키 로그인이 주요 은행 앱의 절반에 적용됐다."
+        },
+        {
+          "id": 25,
+          "linkType": "reference",
+          "sourceType": "news",
+          "title": "은행권 도입 현황 보도",
+          "publisher": "연합뉴스",
+          "url": "https://www.yna.co.kr",
+          "verifiedFact": null
+        }
+      ],
+      "termIds": [
+        30,
+        31
+      ]
+    },
+    {
+      "cardId": 9,
+      "category": "tech",
+      "title": "온디바이스 AI 폰 대중화… 인터넷 없이 통역·요약 된다",
+      "imageUrl": "https://picsum.photos/seed/scrolit-9/720/1280",
+      "summary": [
+        "새 플래그십 폰에 NPU 성능이 2배 강화된 칩이 탑재됐다.",
+        "온디바이스 AI로 서버 전송 없이 실시간 통역이 가능하다.",
+        "개인정보가 기기 밖으로 나가지 않아 프라이버시 우려도 줄었다."
+      ],
+      "verification": "verified",
+      "publishedAt": "2026-07-03T09:00:00+09:00",
+      "likeCount": 1332,
+      "isLiked": false,
+      "isBookmarked": false,
+      "impacts": {
+        "developer": "온디바이스 추론용 경량 모델(양자화, 소형 LLM)을 다뤄볼 때예요. 모바일 앱에 서버 비용 없는 AI 기능을 넣을 수 있는 폭이 크게 넓어졌어요.",
+        "it_professional": "“데이터가 기기 밖으로 안 나간다”는 게 강력한 마케팅 포인트가 되고 있어요. 프라이버시 민감 기능 기획에서 온디바이스 처리를 옵션으로 검토해 보세요.",
+        "student": "AI를 서버 없이 돌리는 최적화 기술(경량화·양자화)이 뜨는 분야예요. 관련 과목이나 프로젝트 주제를 고를 때 참고하면 좋아요."
+      },
+      "sources": [
+        {
+          "id": 26,
+          "linkType": "original",
+          "sourceType": "news",
+          "title": "온디바이스 AI 폰 대중화… 인터넷 없이 통역·요약 된다",
+          "publisher": "IT 뉴스",
+          "url": "https://example.com/news/9",
+          "verifiedFact": null
+        },
+        {
+          "id": 27,
+          "linkType": "primary_source",
+          "sourceType": "blog",
+          "title": "신제품 발표",
+          "publisher": "제조사 뉴스룸",
+          "url": "https://news.samsung.com/kr",
+          "verifiedFact": "새 플래그십 폰에 NPU 성능이 2배 강화된 칩이 탑재됐다."
+        },
+        {
+          "id": 28,
+          "linkType": "reference",
+          "sourceType": "news",
+          "title": "벤치마크 리뷰",
+          "publisher": "Geekbench 커뮤니티",
+          "url": "https://browser.geekbench.com",
+          "verifiedFact": null
+        }
+      ],
+      "termIds": [
+        26,
+        12
+      ]
+    },
+    {
+      "cardId": 10,
+      "category": "tech",
+      "title": "애플 폴더블 아이폰 내년 출시설… 공급망발 소문 확산",
+      "imageUrl": "https://picsum.photos/seed/scrolit-10/720/1280",
+      "summary": [
+        "부품 공급망발 보도로 내년 하반기 출시설이 확산되고 있다.",
+        "힌지 주름 문제를 해결했다는 주장이 나오지만 공식 확인은 없다.",
+        "애플은 관련 질의에 “소문에는 답하지 않는다”며 답변을 거부했다."
+      ],
+      "verification": "verified",
+      "publishedAt": "2026-07-02T19:45:00+09:00",
+      "likeCount": 2450,
+      "isLiked": false,
+      "isBookmarked": false,
+      "impacts": {
+        "developer": "아직 소문 단계라 당장 대응할 건 없어요. 다만 폴더블 폼팩터가 확산되면 반응형 레이아웃·멀티윈도우 대응이 iOS 앱에서도 중요해질 수 있어요.",
+        "it_professional": "공식 발표가 없는 전형적인 루머 기사예요. 사업 판단의 근거로 삼기보다는, 폴더블 시장 전체가 커지는 신호 정도로만 참고하세요.",
+        "student": "1차 소스(공식 발표)와 소문을 구분하는 연습에 좋은 사례예요. “누가 말했는가”를 먼저 확인하는 습관을 들여보세요."
+      },
+      "sources": [
+        {
+          "id": 29,
+          "linkType": "original",
+          "sourceType": "news",
+          "title": "애플 폴더블 아이폰 내년 출시설… 공급망발 소문 확산",
+          "publisher": "IT 뉴스",
+          "url": "https://example.com/news/10",
+          "verifiedFact": null
+        },
+        {
+          "id": 30,
+          "linkType": "primary_source",
+          "sourceType": "news",
+          "title": "공급망 소식통 인용 보도",
+          "publisher": "Bloomberg",
+          "url": "https://www.bloomberg.com",
+          "verifiedFact": "부품 공급망발 보도로 내년 하반기 출시설이 확산되고 있다."
+        }
+      ],
+      "termIds": []
+    },
+    {
+      "cardId": 11,
+      "category": "biz",
+      "title": "AI 스타트업 투자 한파 끝… 상반기 투자액 2배로",
+      "imageUrl": "https://picsum.photos/seed/scrolit-11/720/1280",
+      "summary": [
+        "상반기 국내 AI 스타트업 투자액이 전년 대비 2배로 늘었다.",
+        "시리즈 B 이상 후기 단계 투자 비중이 크게 확대됐다.",
+        "일각에서는 밸류에이션 거품에 대한 경계의 목소리도 나온다."
+      ],
+      "verification": "verified",
+      "publishedAt": "2026-07-02T08:30:00+09:00",
+      "likeCount": 764,
+      "isLiked": false,
+      "isBookmarked": false,
+      "impacts": {
+        "developer": "AI 스타트업의 채용 여력이 커진다는 뜻이에요. 이직을 고민 중이라면 최근 투자 유치 기업 목록이 좋은 탐색 리스트가 돼요. 스톡옵션 조건은 밸류에이션 거품 가능성을 감안해 따져보세요.",
+        "it_professional": "협업·제휴 대상이 될 AI 스타트업 풀이 넓어져요. 신사업 검토 시 후기 단계(시리즈 B+) 기업 위주로 보면 안정성이 높아요.",
+        "student": "AI 직군 신입·인턴 채용이 다시 열리는 신호예요. 투자 유치 소식이 난 회사의 채용 공고를 주기적으로 확인해 보세요."
+      },
+      "sources": [
+        {
+          "id": 31,
+          "linkType": "original",
+          "sourceType": "news",
+          "title": "AI 스타트업 투자 한파 끝… 상반기 투자액 2배로",
+          "publisher": "IT 뉴스",
+          "url": "https://example.com/news/11",
+          "verifiedFact": null
+        },
+        {
+          "id": 32,
+          "linkType": "primary_source",
+          "sourceType": "docs",
+          "title": "상반기 투자 동향 리포트",
+          "publisher": "스타트업얼라이언스",
+          "url": "https://startupall.kr",
+          "verifiedFact": "상반기 국내 AI 스타트업 투자액이 전년 대비 2배로 늘었다."
+        },
+        {
+          "id": 33,
+          "linkType": "reference",
+          "sourceType": "news",
+          "title": "투자 시장 분석",
+          "publisher": "더브이씨",
+          "url": "https://thevc.kr",
+          "verifiedFact": null
+        }
+      ],
+      "termIds": [
+        35,
+        36
+      ]
+    },
+    {
+      "cardId": 12,
+      "category": "dev",
+      "title": "쿠버네티스 1.35 릴리스… AI 워크로드 스케줄링 강화",
+      "imageUrl": "https://picsum.photos/seed/scrolit-12/720/1280",
+      "summary": [
+        "쿠버네티스 새 버전이 GPU 자원 분할 기능을 정식 지원한다.",
+        "컨테이너 환경에서 AI 학습 작업 배치가 한층 쉬워졌다.",
+        "주요 클라우드 3사가 연내 관리형 서비스 지원을 예고했다."
+      ],
+      "verification": "partial",
+      "publishedAt": "2026-07-01T14:00:00+09:00",
+      "likeCount": 892,
+      "isLiked": false,
+      "isBookmarked": false,
+      "impacts": {
+        "developer": "GPU 한 장을 여러 학습·추론 작업이 나눠 쓰는 구성이 표준 기능이 됐어요. 값비싼 GPU 노드의 활용률을 올릴 수 있으니 인프라 코드 업그레이드를 검토해 보세요.",
+        "it_professional": "AI 인프라 비용 절감과 직결되는 업데이트예요. 클라우드 비용이 큰 조직이라면 관리형 쿠버네티스의 지원 일정을 확인해 두세요.",
+        "student": "인프라·MLOps 분야의 핵심 키워드가 담긴 릴리스예요. 쿠버네티스에서 GPU를 다루는 실습 경험은 취업 시장에서 희소가치가 높아요."
+      },
+      "sources": [
+        {
+          "id": 34,
+          "linkType": "original",
+          "sourceType": "news",
+          "title": "쿠버네티스 1.35 릴리스… AI 워크로드 스케줄링 강화",
+          "publisher": "IT 뉴스",
+          "url": "https://example.com/news/12",
+          "verifiedFact": null
+        },
+        {
+          "id": 35,
+          "linkType": "primary_source",
+          "sourceType": "github",
+          "title": "kubernetes v1.35.0 Release",
+          "publisher": "GitHub Releases",
+          "url": "https://github.com/kubernetes/kubernetes/releases",
+          "verifiedFact": "쿠버네티스 새 버전이 GPU 자원 분할 기능을 정식 지원한다."
+        },
+        {
+          "id": 36,
+          "linkType": "reference",
+          "sourceType": "blog",
+          "title": "1.35 릴리스 하이라이트",
+          "publisher": "CNCF 블로그",
+          "url": "https://www.cncf.io/blog",
+          "verifiedFact": null
+        }
+      ],
+      "termIds": [
+        21,
+        22
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "id": 1,
+      "name": "LLM (대규모 언어 모델)",
+      "category": "ai",
+      "definition": "아주 많은 글을 학습해서 사람처럼 문장을 이해하고 만들어내는 AI를 말한다. ChatGPT, 클로드 같은 서비스의 두뇌에 해당한다.",
+      "example": "“LLM 기반 챗봇” = 사람 말귀를 알아듣는 대화형 AI라는 뜻."
+    },
+    {
+      "id": 2,
+      "name": "멀티모달",
+      "category": "ai",
+      "definition": "텍스트뿐 아니라 이미지, 음성, 영상까지 한꺼번에 이해하고 다룰 수 있는 AI 능력. ‘여러(멀티) 가지 형태(모달)의 정보’를 처리한다는 뜻이다.",
+      "example": "사진을 보여주며 “이게 뭐야?”라고 물으면 답하는 기능이 멀티모달이다."
+    },
+    {
+      "id": 3,
+      "name": "컨텍스트 윈도우",
+      "category": "ai",
+      "definition": "AI가 한 번에 기억하며 읽을 수 있는 글의 분량. 이 창(윈도우)이 클수록 긴 문서나 대화도 중간을 까먹지 않고 처리한다.",
+      "example": "컨텍스트 윈도우 200만 토큰 ≈ 책 수십 권을 한 번에 읽는 수준."
+    },
+    {
+      "id": 4,
+      "name": "파라미터",
+      "category": "ai",
+      "definition": "AI 모델 안에 들어 있는 지식 조각의 개수라고 보면 된다. 보통 많을수록 똑똑하지만, 그만큼 돌리는 비용도 커진다.",
+      "example": "“4천억 파라미터 모델” = 매우 큰 고성능 모델이라는 의미."
+    },
+    {
+      "id": 5,
+      "name": "모델 가중치",
+      "category": "ai",
+      "definition": "AI가 학습을 끝낸 뒤 만들어지는 실제 결과물 파일. 이것을 공개하면 누구나 그 AI를 내려받아 직접 돌려볼 수 있다.",
+      "example": "“가중치 공개” = 완성된 AI 모델 파일을 무료 배포한다는 뜻."
+    },
+    {
+      "id": 6,
+      "name": "파인튜닝",
+      "category": "ai",
+      "definition": "이미 만들어진 AI를 특정 용도에 맞게 추가로 조금 더 학습시키는 것. 기성복을 몸에 맞게 수선하는 과정에 비유할 수 있다.",
+      "example": "의료 상담용으로 파인튜닝한 챗봇, 법률 특화 파인튜닝 모델 등."
+    },
+    {
+      "id": 7,
+      "name": "RAG (검색 증강 생성)",
+      "category": "ai",
+      "definition": "AI가 답하기 전에 관련 자료를 먼저 검색해 읽고, 그 근거를 바탕으로 답을 만드는 방식. 기억에만 의존하지 않아 최신 정보에 강하고 거짓말이 줄어든다.",
+      "example": "이 앱의 기사 요약도 공식 발표 자료를 검색해 참고하는 RAG 방식이다."
+    },
+    {
+      "id": 8,
+      "name": "할루시네이션",
+      "category": "ai",
+      "definition": "AI가 그럴듯하지만 사실이 아닌 내용을 자신 있게 지어내는 현상. ‘환각’이라는 뜻 그대로, 없는 사실을 진짜처럼 말하는 오류다.",
+      "example": "존재하지 않는 논문 제목을 AI가 만들어 인용하는 경우."
+    },
+    {
+      "id": 9,
+      "name": "AI 에이전트",
+      "category": "ai",
+      "definition": "질문에 답만 하는 게 아니라, 목표를 주면 스스로 계획을 세우고 도구를 써가며 여러 단계의 일을 대신 처리하는 AI를 말한다.",
+      "example": "“항공권 예약해줘” 한마디에 검색→비교→결제 페이지까지 진행하는 AI."
+    },
+    {
+      "id": 10,
+      "name": "MCP",
+      "category": "ai",
+      "definition": "AI를 외부 프로그램·데이터에 연결하는 표준 규격(Model Context Protocol). 어떤 AI든 같은 방식으로 사내 DB, 업무 도구에 꽂아 쓸 수 있게 해주는 ‘공용 콘센트’다.",
+      "example": "MCP를 지원하면 회사 문서함을 AI에 바로 연결할 수 있다."
+    },
+    {
+      "id": 11,
+      "name": "벤치마크",
+      "category": "ai",
+      "definition": "성능을 비교하기 위한 공통 시험 문제. AI나 반도체가 “벤치마크 1위”라고 하면 같은 시험에서 가장 높은 점수를 받았다는 뜻이다.",
+      "example": "수능 모의고사 점수로 학생 실력을 비교하는 것과 같은 원리."
+    },
+    {
+      "id": 12,
+      "name": "온디바이스 AI",
+      "category": "ai",
+      "definition": "인터넷 서버에 물어보지 않고 스마트폰·노트북 기기 안에서 바로 동작하는 AI. 인터넷이 없어도 되고, 내 데이터가 밖으로 나가지 않는다는 게 장점이다.",
+      "example": "비행기 모드에서도 되는 실시간 통역 기능."
+    },
+    {
+      "id": 13,
+      "name": "API",
+      "category": "개발",
+      "definition": "프로그램끼리 기능을 주고받는 창구. 식당의 주문 창구처럼, 정해진 방식으로 요청하면 결과를 돌려준다. “API 가격”은 이 창구 사용료를 말한다.",
+      "example": "날씨 앱은 기상청 API로 날씨 데이터를 받아와 보여준다."
+    },
+    {
+      "id": 14,
+      "name": "프레임워크",
+      "category": "개발",
+      "definition": "개발자가 서비스를 빨리 만들 수 있게 뼈대와 부품을 미리 갖춰 놓은 도구 모음. 집을 지을 때 골조와 규격 자재를 제공받는 것과 비슷하다.",
+      "example": "React, 스프링 등이 대표적인 프레임워크(또는 라이브러리)다."
+    },
+    {
+      "id": 15,
+      "name": "컴파일러",
+      "category": "개발",
+      "definition": "사람이 쓴 코드를 컴퓨터가 실행할 수 있는 형태로 번역해 주는 프로그램. 이 번역 단계에서 코드를 자동으로 더 빠르게 다듬어 주기도 한다.",
+      "example": "“컴파일러가 자동 최적화” = 번역기가 문장을 더 매끄럽게 고쳐주는 셈."
+    },
+    {
+      "id": 16,
+      "name": "정적 타입",
+      "category": "개발",
+      "definition": "코드를 실행하기 전에 데이터의 종류(숫자, 문자 등)를 미리 정하고 검사하는 방식. 오타나 실수를 실행 전에 잡아줘 큰 서비스일수록 안정적이다.",
+      "example": "타입스크립트가 자바스크립트에 정적 타입을 더한 언어다."
+    },
+    {
+      "id": 17,
+      "name": "서버 컴포넌트",
+      "category": "개발",
+      "definition": "화면 조각을 사용자 기기가 아니라 서버에서 미리 만들어 보내는 기술. 기기가 할 일이 줄어 첫 화면이 빨리 뜬다.",
+      "example": "완제품 가구를 배송받는 것(서버)과 부품 조립(기기)의 차이."
+    },
+    {
+      "id": 18,
+      "name": "패키지 매니저",
+      "category": "개발",
+      "definition": "개발에 필요한 코드 부품(패키지)을 내려받고 관리해 주는 도구. 개발자용 앱스토어라고 보면 된다. npm이 가장 유명하다.",
+      "example": "“npm에서 라이브러리 설치” = 개발자 앱스토어에서 부품 다운로드."
+    },
+    {
+      "id": 19,
+      "name": "오픈소스",
+      "category": "개발",
+      "definition": "소스 코드(설계도)를 누구나 보고, 고치고, 무료로 쓸 수 있게 공개하는 방식. 전 세계 개발자가 함께 개선하는 공동 프로젝트 문화이기도 하다.",
+      "example": "리눅스, 크로미움(크롬의 기반)이 대표적인 오픈소스다."
+    },
+    {
+      "id": 20,
+      "name": "라이선스",
+      "category": "개발",
+      "definition": "소프트웨어를 어떤 조건으로 쓸 수 있는지 정한 이용 약관. “무료지만 상업 이용은 계약 필요”처럼 공개 범위와 조건이 제각각이다.",
+      "example": "라마 모델은 무료지만 초대형 서비스는 별도 계약이 필요한 라이선스다."
+    },
+    {
+      "id": 21,
+      "name": "쿠버네티스",
+      "category": "개발",
+      "definition": "수백~수천 대 서버에서 돌아가는 프로그램들을 자동으로 배치하고 관리해 주는 도구. 서버 세계의 관제탑이라고 보면 된다.",
+      "example": "트래픽이 몰리면 서버를 자동으로 늘려주는 것도 쿠버네티스의 일."
+    },
+    {
+      "id": 22,
+      "name": "컨테이너",
+      "category": "개발",
+      "definition": "프로그램과 실행에 필요한 것들을 하나의 상자에 담아, 어떤 서버에서든 똑같이 돌아가게 만드는 기술. 이삿짐을 규격 컨테이너에 담아 옮기는 것과 같다.",
+      "example": "도커(Docker)가 대표적인 컨테이너 기술이다."
+    },
+    {
+      "id": 23,
+      "name": "파운드리",
+      "category": "하드웨어",
+      "definition": "다른 회사가 설계한 반도체 칩을 대신 생산해 주는 위탁 제조 공장. 설계는 애플·엔비디아가, 생산은 TSMC·삼성 파운드리가 맡는 식이다.",
+      "example": "반도체 업계의 주문 제작 공장."
+    },
+    {
+      "id": 24,
+      "name": "나노 공정",
+      "category": "하드웨어",
+      "definition": "반도체 회로를 얼마나 가늘게 그리는지 나타내는 수준. 숫자가 작을수록(2나노 < 5나노) 같은 크기에 더 많은 회로를 넣어 성능과 전력 효율이 좋아진다.",
+      "example": "2나노는 머리카락 굵기의 약 5만분의 1 수준이다."
+    },
+    {
+      "id": 25,
+      "name": "GAA 트랜지스터",
+      "category": "하드웨어",
+      "definition": "반도체 속 전기 스위치(트랜지스터)를 사방에서 감싸 전류 손실을 줄인 최신 구조. 초미세 공정에서 전력 효율을 높이는 핵심 기술이다.",
+      "example": "수도꼭지를 4면에서 조여 물이 새지 않게 하는 구조에 비유된다."
+    },
+    {
+      "id": 26,
+      "name": "NPU",
+      "category": "하드웨어",
+      "definition": "AI 계산만 전담하도록 설계된 반도체(신경망 처리 장치). 스마트폰 안에서 AI 기능을 빠르고 배터리 부담 없이 돌리는 역할을 한다.",
+      "example": "카메라 인물 인식, 실시간 통역이 NPU에서 처리된다."
+    },
+    {
+      "id": 27,
+      "name": "HBM",
+      "category": "하드웨어",
+      "definition": "메모리를 아파트처럼 수직으로 쌓아 데이터를 초고속으로 주고받는 반도체. AI 서버에 필수라 최근 반도체 경쟁의 격전지가 됐다.",
+      "example": "엔비디아 AI 칩 옆에 붙는 고성능 메모리가 HBM이다."
+    },
+    {
+      "id": 28,
+      "name": "공급망 공격",
+      "category": "보안",
+      "definition": "서비스를 직접 해킹하는 대신, 그 서비스가 가져다 쓰는 부품(라이브러리, 업데이트 등)에 악성 코드를 심는 공격. 오염된 식자재가 여러 식당에 퍼지는 것과 같다.",
+      "example": "인기 오픈소스 패키지가 탈취되면 이를 쓰는 수만 개 서비스가 감염된다."
+    },
+    {
+      "id": 29,
+      "name": "2단계 인증 (2FA)",
+      "category": "보안",
+      "definition": "비밀번호에 더해 문자 인증번호, 인증 앱 등 두 번째 확인 절차를 요구하는 보안 방식. 비밀번호가 털려도 계정을 지킬 수 있다.",
+      "example": "로그인 시 휴대폰으로 오는 6자리 인증번호 입력."
+    },
+    {
+      "id": 30,
+      "name": "패스키",
+      "category": "보안",
+      "definition": "비밀번호 대신 지문·얼굴 인식으로 로그인하는 차세대 인증 방식. 외울 비밀번호 자체가 없어서 유출·피싱 위험이 원천 차단된다.",
+      "example": "앱 로그인 시 비밀번호 입력 없이 Face ID로 바로 들어가는 방식."
+    },
+    {
+      "id": 31,
+      "name": "피싱",
+      "category": "보안",
+      "definition": "진짜처럼 꾸민 가짜 사이트·메시지로 비밀번호나 금융 정보를 낚아채는 사기 수법. ‘낚시(fishing)’에서 나온 말이다.",
+      "example": "“택배 주소 확인” 문자를 눌렀더니 가짜 로그인 화면이 뜨는 경우."
+    },
+    {
+      "id": 32,
+      "name": "제로데이 취약점",
+      "category": "보안",
+      "definition": "개발사도 아직 모르는 보안 구멍. 고칠 시간이 ‘0일’이었다는 뜻으로, 공격자가 먼저 발견하면 방어할 방법이 없어 가장 위험하다.",
+      "example": "제로데이가 발견되면 긴급 보안 업데이트가 배포된다."
+    },
+    {
+      "id": 33,
+      "name": "고영향 AI",
+      "category": "정책",
+      "definition": "채용, 대출 심사, 의료처럼 사람의 삶에 큰 영향을 주는 분야에 쓰이는 AI를 법에서 부르는 말. 이런 AI에는 더 엄격한 안전 의무가 부과된다.",
+      "example": "AI 면접 시스템은 고영향 AI로 분류돼 위험성 평가가 의무다."
+    },
+    {
+      "id": 34,
+      "name": "징벌적 손해배상",
+      "category": "정책",
+      "definition": "실제 피해액보다 훨씬 큰 금액을 물어내게 해 잘못을 ‘벌주는’ 배상 제도. 기업이 위험을 알고도 방치하는 것을 막기 위한 장치다.",
+      "example": "피해액의 최대 5배 배상 같은 조항이 징벌적 손해배상이다."
+    },
+    {
+      "id": 35,
+      "name": "시리즈 투자 (A·B·C)",
+      "category": "비즈니스",
+      "definition": "스타트업이 성장 단계별로 받는 투자 라운드의 이름. 시리즈 A는 초기, B·C로 갈수록 검증된 회사가 더 큰돈을 받는 단계다.",
+      "example": "“시리즈 B 유치” = 사업성이 검증돼 본격 성장 자금을 받았다는 뜻."
+    },
+    {
+      "id": 36,
+      "name": "밸류에이션",
+      "category": "비즈니스",
+      "definition": "투자자들이 매긴 회사의 몸값(기업 가치). 실제 매출과 무관하게 미래 기대감으로 정해지기도 해서 ‘거품’ 논란이 따라붙곤 한다.",
+      "example": "“밸류에이션 1조” = 투자 시장에서 1조 원짜리 회사로 평가받았다는 뜻."
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+[
+ {
+  "n": 1,
+  "category": "hardware",
+  "article_id": "a80f49e4644d2e1f996d7d4c0a5c80431928e406e8f667bd4d92b91b9c9d026c",
+  "url": "https://www.theverge.com/gadgets/1042744/best-black-friday-tv-deals-2026",
+  "site_name": "The Verge",
+  "title": "Some of the best Sony, LG, and TCL TVs are still over 50 percent off for Cyber Monday",
+  "char_count": 4430,
+  "crawled_at": "2026-12-01T09:34:42Z"
+ },
+ {
+  "n": 2,
+  "category": "tech",
+  "article_id": "fb0560d632236f6fcb8f1bd94f979820c684d788cb49e7f554a29c1e383d8011",
+  "url": "https://www.engadget.com/2328320/add-hours-macbook-battery-life-safari-switch/",
+  "site_name": "Engadget",
+  "title": "You could add hours to your MacBook's battery life with a browser switch",
+  "char_count": 4842,
+  "crawled_at": "2026-12-01T09:34:42Z"
+ },
+ {
+  "n": 3,
+  "category": "tech",
+  "article_id": "a8b87c4725dcae74b9f0ae33e32610f4c3876599f0087903967ee0a484b9d7fa",
+  "url": "https://www.engadget.com/2328307/useful-googlebook-chrome-257-features-should-know-about/",
+  "site_name": "Engadget",
+  "title": "8 Useful Chrome 157 Features For Googlebook You Should Know About",
+  "char_count": 4355,
+  "crawled_at": "2026-12-01T09:34:43Z"
+ },
+ {
+  "n": 4,
+  "category": "biz",
+  "article_id": "13feb7d0d786a33ebdc16a02a5c9d6214c48d78a5e25445edd17de0db1f985c2",
+  "url": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
+  "site_name": "TechCrunch",
+  "title": "India leads Soket’s $27M round after VCs balked at its AI model ambitions",
+  "char_count": 6663,
+  "crawled_at": "2026-12-01T09:34:43Z"
+ },
+ {
+  "n": 5,
+  "category": "biz",
+  "article_id": "812e6766f5b0989cbaef9e589edebbc857e42fe409f29b9f289e64673a802f9b",
+  "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/",
+  "site_name": "TechCrunch",
+  "title": "AI rollup startup Aries Global lands $500M in non-dilutive funding from General Catalyst",
+  "char_count": 2776,
+  "crawled_at": "2026-12-01T09:34:44Z"
+ },
+ {
+  "n": 6,
+  "category": "dev",
+  "article_id": "51dc1d2f6b3bd6dfbc4a53cc4b4d725abfa420061e306ee01bd50ffdd4b46fd8",
+  "url": "https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/",
+  "site_name": "Engineering – The GitHub Blog",
+  "title": "Inside GitHub&#8217;s new Git storage architecture",
+  "char_count": 19857,
+  "crawled_at": "2026-12-01T09:34:43Z"
+ },
+ {
+  "n": 7,
+  "category": "biz",
+  "article_id": "4e201812e638574988fcc2f2f57db6e12c19d3feee7bffdb62beae03f74348b8",
+  "url": "https://stripe.com/blog/custom-software-specialized-workflows-and-other-new-growth-paths-from-saas-platform-summit",
+  "site_name": "Stripe Blog",
+  "title": "Custom software, specialized workflows, and other new growth paths from SaaS Platform Summit",
+  "char_count": 6404,
+  "crawled_at": "2026-12-01T09:34:45Z"
+ },
+ {
+  "n": 8,
+  "category": "security",
+  "article_id": "2095bf3e0f1c4325c77833da4ac03e6edf14c446c3d0a920615049fb64e59cdc",
+  "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+  "site_name": "The Cloudflare Blog",
+  "title": "Post-quantum cryptography is still safe",
+  "char_count": 5569,
+  "crawled_at": "2026-12-01T09:34:43Z"
+ },
+ {
+  "n": 9,
+  "category": "ai",
+  "article_id": "d7fc833977af08fb456da80daaccdf1385749f1f315a02a7111877171fa99618",
+  "url": "https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/",
+  "site_name": "Canva Engineering Blog - Medium",
+  "title": "Training and Serving Multimodal LLMs in Production",
+  "char_count": 29739,
+  "crawled_at": "2026-12-01T09:34:46Z"
+ },
+ {
+  "n": 10,
+  "category": "security",
+  "article_id": "f12f825ae9c9f556abed4b51d5d5abbb522cd9f260451728077cf7d07a91fa84",
+  "url": "https://shopify.engineering/secure-agentic-apps",
+  "site_name": "Shopify Engineering - Shopify Engineering",
+  "title": "Building secure mobile apps in the agentic era",
+  "char_count": 6944,
+  "crawled_at": "2026-12-01T09:34:46Z"
+ },
+ {
+  "n": 11,
+  "category": "ai",
+  "article_id": "c874fa3a7bd8a0d08d34d72b2ee5203c678a4499bc5f0f96178ed3f7e311beb7",
+  "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
+  "site_name": "Nvidia Developer Blog",
+  "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+  "char_count": 10279,
+  "crawled_at": "2026-12-01T09:34:47Z"
+ },
+ {
+  "n": 12,
+  "category": "ai",
+  "article_id": "10ef75306f1db512480f0ddb83729e99e3809c2db3b0800b6d0a173f710eb4b6",
+  "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+  "site_name": "DeepMind",
+  "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
+  "char_count": 11522,
+  "crawled_at": "2026-12-01T09:34:49Z"
+ },
+ {
+  "n": 13,
+  "category": "policy",
+  "article_id": "b38afe7441a14290bdf787f959a5f04669535f3348e561a27b01d119b8ba3a96",
+  "url": "https://news.mit.edu/2026/mit-dario-gil-says-we-are-middle-computing-revolution-1130",
+  "site_name": "MIT News - Artificial intelligence",
+  "title": "At MIT, Darío Gil SM ’00, PhD ’03 says, “we are in the middle of a computing revolution”",
+  "char_count": 7622,
+  "crawled_at": "2026-12-01T09:34:47Z"
+ },
+ {
+  "n": 14,
+  "category": "ai",
+  "article_id": "8d9145221ffc47cf2740586e6b54bee8102956f14dee86592b0a2bc54744d6bb",
+  "url": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
+  "site_name": "MIT News - Artificial intelligence",
+  "title": "A new model helps AI and humans team up effectively",
+  "char_count": 7602,
+  "crawled_at": "2026-12-01T09:34:47Z"
+ },
+ {
+  "n": 15,
+  "category": "biz",
+  "article_id": "c8964169ee464630554a7d5056e1fa81852768546c594a1237256ff1377e344f",
+  "url": "https://www.unite.ai/visium-9m-funding-agentic-ai-biopharma-specialty-chemicals/",
+  "site_name": "Unite.AI",
+  "title": "Visium Raises $9M to Scale Agentic AI for Biopharma and Specialty Chemicals",
+  "char_count": 6895,
+  "crawled_at": "2026-12-01T09:34:49Z"
+ },
+ {
+  "n": 16,
+  "category": "dev",
+  "article_id": "3488bdae6b595f89d2defad820a91ae267754e349c915432851942533d34c3e7",
+  "url": "https://css-tricks.com/css-timeline-scope-multiple-carousels/",
+  "site_name": "CSS-Tricks",
+  "title": "CSS timeline-scope: One Scroll, Multiple Carousels",
+  "char_count": 6756,
+  "crawled_at": "2026-12-01T09:34:51Z"
+ },
+ {
+  "n": 17,
+  "category": "hardware",
+  "article_id": "ec33003edf384f465824591c3956e93f4e10743b63df0bf7ed206f0941a8e3fc",
+  "url": "https://news.skhynix.com/en/sc26-ai-hpc-exhibition-12/",
+  "site_name": "SK hynix Newsroom",
+  "title": "“Building the Future AI Ecosystem Around Memory”: SK hynix Presents Its Technology Vision at Super Computing 2026",
+  "char_count": 736,
+  "crawled_at": "2026-12-01T09:34:52Z"
+ },
+ {
+  "n": 18,
+  "category": "security",
+  "article_id": "2bb7c457816dd370c2f05bee9eef056615f63104fd4239a4f10a958758e0c5fe",
+  "url": "https://techblog.lycorp.co.jp/ko/external-guardrails-for-ai-security",
+  "site_name": "LY Corporation Tech Blog",
+  "title": "AI 시대 필수 보안: 외부 가드레일 완벽 가이드",
+  "char_count": 8958,
+  "crawled_at": "2026-12-01T09:34:53Z"
+ },
+ {
+  "n": 19,
+  "category": "ai",
+  "article_id": "7ecb2221c396cfc6c2c6a6f48db7aa9b81be6425d45276d5cdf314607d7cd9fd",
+  "url": "https://toss.tech/article/multi-task-learning-in-finance",
+  "site_name": "Toss Tech",
+  "title": "목적마다, 상품마다 늘던 모델을 하나로: 금융 도메인에 멀티태스크 학습 적용하기",
+  "char_count": 10277,
+  "crawled_at": "2026-12-01T09:34:53Z"
+ },
+ {
+  "n": 20,
+  "category": "dev",
+  "article_id": "c5d7db8de0b801286fca73e9dfeb34fe6ef396d7a3867f9664fa1ed5d55bde00",
+  "url": "https://d2.naver.com/helloworld/7426315",
+  "site_name": "NAVER D2",
+  "title": "Jetpack Compose 기반 커스텀 3D 캐러셀 개발기",
+  "char_count": 25634,
+  "crawled_at": "2026-12-01T09:34:53Z"
+ },
+ {
+  "n": 21,
+  "category": "ai",
+  "article_id": "a22e0a21d5496385efc975b577c9d542a1e82bfdb983af6fc56f38e3b60d76d2",
+  "url": "https://medium.com/daangn/slipper-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EB%A1%9C-%EB%AA%A8%EB%B0%94%EC%9D%BC-%EC%95%B1%EC%9D%84-%EB%94%94%EB%B2%84%EA%B9%85%ED%95%98%EA%B3%A0-%ED%85%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EA%B8%B0-042a562b9938?source=rss----4505f82a2dbd---4",
+  "site_name": "당근 기술 블로그",
+  "title": "Slipper: 에이전트로 모바일 앱을 디버깅하고 테스트하기",
+  "char_count": 3747,
+  "crawled_at": "2026-12-01T09:34:53Z"
+ },
+ {
+  "n": 22,
+  "category": "tech",
+  "article_id": "a276134dcca8a937b2110f0244bd06191fc7168466f7bbc1aee5803e7d79aef2",
+  "url": "https://aws.amazon.com/ko/blogs/korea/tech-predictions-for-2027-and-beyond/",
+  "site_name": "AWS 한국 블로그",
+  "title": "2027년 이후 미래 기술 예측 – 버너 보겔스 (아마존닷컴 CTO)",
+  "char_count": 13031,
+  "crawled_at": "2026-12-01T09:34:54Z"
+ },
+ {
+  "n": 23,
+  "category": "tech",
+  "article_id": "a2554b7e1379cc01c9672f1126f22bcb52047abe9402143dc7a2cd0b92cd0106",
+  "url": "https://aws.amazon.com/ko/blogs/korea/aws-weekly-roundup-local-zone-in-bogota-30-minute-lambda-timeout-and-more-november-24-2026/",
+  "site_name": "AWS 한국 블로그",
+  "title": "AWS 주간 소식 모음: 보고타 로컬존 출시, 30분 Lambda 제한 시간 등",
+  "char_count": 5269,
+  "crawled_at": "2026-12-01T09:34:54Z"
+ },
+ {
+  "n": 24,
+  "category": "ai",
+  "article_id": "6345fcfaa01a824d18d8c56ea798b193a80b0275247443d53016ff92a16683a1",
+  "url": "https://machinelearning.apple.com/research/depth-pro-2-monocular",
+  "site_name": "Apple Machine Learning Research",
+  "title": "Depth Pro 2: Sharp and Temporally Consistent Metric Monocular Depth",
+  "char_count": 2412,
+  "crawled_at": "2026-12-01T09:34:55Z"
+ },
+ {
+  "n": 25,
+  "category": "ai",
+  "article_id": "b0781d4fb6cfd1395c8efda7836ba852b2ae784d87cc0a2ec74953a5ff2dab4e",
+  "url": "https://huggingface.co/blog/allenai/olmicro",
+  "site_name": "Hugging Face Blog",
+  "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+  "char_count": 12005,
+  "crawled_at": "2026-12-01T09:34:56Z"
+ },
+ {
+  "n": 26,
+  "category": "dev",
+  "article_id": "2e31644f6487f318aea35da35f129eb349bc16c3607a3c25b2d36faaf497f209",
+  "url": "https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/",
+  "site_name": "Kubernetes Blog",
+  "title": "Kubernetes v1.38 Sneak Peek",
+  "char_count": 9808,
+  "crawled_at": "2026-12-01T09:34:54Z"
+ },
+ {
+  "n": 27,
+  "category": "dev",
+  "article_id": "2f2dcaa3d13bcabbc987a21ff8eeacb0aaa6a4ae46e2de44b6e27f613c6564ab",
+  "url": "https://kubernetes.io/blog/2026/11/16/ipvs-removal/",
+  "site_name": "Kubernetes Blog",
+  "title": "Scheduling the removal of the kube-proxy IPVS backend",
+  "char_count": 9231,
+  "crawled_at": "2026-12-01T09:34:54Z"
+ },
+ {
+  "n": 28,
+  "category": "dev",
+  "article_id": "d1e49eedb9dee1540a6e047f2c51630c2845679ae3909a93bf2ecddcf9701543",
+  "url": "https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/",
+  "site_name": "Rust Blog",
+  "title": "Enabling the parallel frontend on nightly",
+  "char_count": 7806,
+  "crawled_at": "2026-12-01T09:34:56Z"
+ },
+ {
+  "n": 29,
+  "category": "security",
+  "article_id": "f747fa9b64d130e0d89e15ed64eafe4da9d6e8c577651e66d36cd4cc11461aec",
+  "url": "https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm/",
+  "site_name": "Cisco Talos Blog",
+  "title": "The Great Escape: Tradecraft insights from an agentic swarm",
+  "char_count": 19324,
+  "crawled_at": "2026-12-01T09:34:55Z"
+ },
+ {
+  "n": 30,
+  "category": "security",
+  "article_id": "274f3857c109095a27aed5e5b36d06343205033e15605e2c84142cfe3cf31c42",
+  "url": "https://www.docker.com/blog/docker-patches-java4shell-and-the-nginx-http-2-with-docker-hardened-images/",
+  "site_name": "Docker Blog",
+  "title": "Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images",
+  "char_count": 20251,
+  "crawled_at": "2026-12-01T09:34:55Z"
+ }
+]

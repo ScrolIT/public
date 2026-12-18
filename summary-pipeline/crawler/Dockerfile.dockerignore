@@ -1,0 +1,8 @@
+# The build context is the repository root; send only what the image copies.
+*
+!rss-list/feeds.csv
+!summary-pipeline/common/news-crawled-message.schema.json
+!summary-pipeline/crawler/requirements.txt
+!summary-pipeline/crawler/requirements-lambda.txt
+!summary-pipeline/crawler/scrolit_crawler/
+**/__pycache__

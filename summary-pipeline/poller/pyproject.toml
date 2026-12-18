@@ -1,0 +1,28 @@
+[project]
+name = "scrolit-poller"
+version = "0.1.0"
+description = "Summarizes crawled news articles from SQS with vLLM"
+requires-python = ">=3.13"
+dependencies = [
+    "boto3>=1.43.118",
+    "httpx>=0.28.1",
+    "jsonschema>=4.26.0",
+    # Imported directly by poller/message.py, not only through jsonschema.
+    "referencing>=0.37.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.uv]
+# An application run with `python -m poller`, not a package to build.
+package = false
+
+[tool.pytest.ini_options]
+# Import the poller package from this directory, as `python -m poller` does.
+pythonpath = ["."]
+testpaths = ["tests"]
+# Keep .pytest_cache out of the working tree.
+addopts = "-p no:cacheprovider"
