@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "article_id": "19667ac759c18c650b27fea0bb3ce358ace14b40a9dce938eeec330445dda743",
+  "url": "https://about.gitlab.com/blog/2026/10/23/some-post/",
+  "source": {
+    "site_name": "GitLab Blog",
+    "feed_url": "https://about.gitlab.com/atom.xml"
+  },
+  "title": "Some post title",
+  "author": null,
+  "published_at": "2026-10-23T09:00:00Z",
+  "crawled_at": "2026-10-24T03:05:12Z",
+  "content": {
+    "text": "First paragraph of the article.\n\nSecond paragraph of the article.",
+    "char_count": 65,
+    "truncated": false,
+    "original_char_count": 65
+  }
+}

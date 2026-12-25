@@ -1,0 +1,81 @@
+# Ships the log files of the poller and the model server to CloudWatch Logs.
+# compose.yml runs it; poller/README.md explains it. To send the logs
+# elsewhere, only the outputs have to change.
+service:
+  flush: 5
+  log_level: info
+  # Delays between retries grow up to this many seconds. The default, 2000,
+  # would leave logs waiting for half an hour after an outage ends.
+  scheduler.cap: 60
+  # tail saves its position when it has read a line, not when the line has been
+  # delivered. Undelivered lines are therefore kept on disk, or a restart would
+  # lose them.
+  storage.path: /var/lib/fluent-bit/buffer
+  storage.sync: full
+
+# Each parser takes the event time from the start of the line and keeps the
+# whole line, unchanged, in "log". The metric filters in
+# infra/dev/runtime_errors.tf need the poller's JSON as it was written.
+parsers:
+  - name: poller
+    format: regex
+    regex: '^(?<log>\{"timestamp": "(?<time>[^"]+)".*)$'
+    time_key: time
+    time_format: '%Y-%m-%dT%H:%M:%S.%LZ'
+  - name: llama-server
+    format: regex
+    regex: '^(?<log>(?<time>\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) .*)$'
+    time_key: time
+    time_format: '%Y-%m-%dT%H:%M:%SZ'
+
+pipeline:
+  inputs:
+    - name: tail
+      tag: poller
+      path: /var/log/scrolit/poller/poller-*.log
+      parser: poller
+      db: /var/lib/fluent-bit/poller.db
+      # A new file can get the inode of a deleted one.
+      db.compare_filename: true
+      read_from_head: true
+      refresh_interval: 5
+      buffer_max_size: 1M
+      skip_long_lines: true
+      storage.type: filesystem
+    - name: tail
+      tag: llm
+      path: /var/log/scrolit/llm/llama-server-*.log
+      parser: llama-server
+      db: /var/lib/fluent-bit/llm.db
+      db.compare_filename: true
+      read_from_head: true
+      refresh_interval: 5
+      buffer_max_size: 1M
+      skip_long_lines: true
+      storage.type: filesystem
+
+  filters:
+    # Successful health checks would bury the errors. Failed ones are kept.
+    - name: grep
+      match: llm
+      exclude: log GET /health.* 200
+
+  outputs:
+    # infra/dev/logs.tf creates the groups. log_key sends the line itself
+    # instead of {"log": "<line>"}, which no metric filter would match.
+    - name: cloudwatch_logs
+      match: poller
+      region: ap-northeast-2
+      profile: ${POLLER_AWS_PROFILE}
+      log_group_name: /scrolit/dev/poller
+      log_stream_name: local
+      log_key: log
+      retry_limit: no_limits
+    - name: cloudwatch_logs
+      match: llm
+      region: ap-northeast-2
+      profile: ${POLLER_AWS_PROFILE}
+      log_group_name: /scrolit/dev/llm
+      log_stream_name: local
+      log_key: log
+      retry_limit: no_limits

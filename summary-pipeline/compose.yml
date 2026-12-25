@@ -1,0 +1,87 @@
+# Runs the summary model server and the poller together for an end-to-end
+# test on one GPU host. See poller/README.md and llm/RUN_GUIDE.md.
+#
+# Both also write their logs to volumes, which Fluent Bit ships to the log
+# groups in infra/dev/logs.tf. The volumes outlive the containers, so
+# recreating one loses neither the logs nor Fluent Bit's read position.
+services:
+  # The summary model server: llama.cpp's llama-server (llm/RUN_GUIDE.md).
+  llm:
+    build: ./llm
+    image: scrolit-summary-ai:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      LLM_LOG_DIR: /var/log/scrolit/llm
+    volumes:
+      - llm-logs:/var/log/scrolit/llm
+      # The GGUF model file stays on the host and is mounted read-only.
+      - ${MODEL_DIR:-/mnt/data/models/gemma-4-26B-A4B-it-Q6_K-gguf}:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  poller:
+    build:
+      context: .
+      dockerfile: poller/Dockerfile
+    image: scrolit-poller:latest
+    depends_on:
+      - llm
+    environment:
+      LLM_BASE_URL: http://llm:8000
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:?OPENROUTER_API_KEY is required}
+      VERIFIER_MODEL: ${VERIFIER_MODEL:-typesafe/jev-1.14}
+      # Without a value these are passed on only when set in the shell or .env,
+      # so llama-server stays the default. LLM_BACKEND=claude needs
+      # LLM_MODEL and ANTHROPIC_API_KEY.
+      LLM_BACKEND:
+      LLM_MODEL:
+      LLM_EFFORT:
+      ANTHROPIC_API_KEY:
+      AWS_PROFILE: ${POLLER_AWS_PROFILE:-scrolit-poller}
+      AWS_REGION: ap-northeast-2
+      APP_ENV: ${APP_ENV:-dev}
+      POLLER_LOG_DIR: /var/log/scrolit/poller
+    volumes:
+      - poller-logs:/var/log/scrolit/poller
+      - ${HOME}/.aws:/root/.aws:ro
+    # Lets a summary in progress finish after docker compose stop.
+    stop_grace_period: 2m
+    # The poller retries SQS errors itself; this brings it back after any
+    # other crash. A message being handled then comes back after its
+    # visibility timeout.
+    restart: unless-stopped
+
+  # Ships the log files to CloudWatch Logs. Nothing depends on it: summarizing
+  # goes on without it, and it catches up from the volumes when it is back.
+  fluent-bit:
+    image: fluent/fluent-bit:5.2.2
+    command: ["-c", "/etc/fluent-bit/fluent-bit.yaml"]
+    environment:
+      POLLER_AWS_PROFILE: ${POLLER_AWS_PROFILE:-scrolit-poller}
+      AWS_SHARED_CREDENTIALS_FILE: /root/.aws/credentials
+    configs:
+      - source: fluent-bit
+        target: /etc/fluent-bit/fluent-bit.yaml
+    volumes:
+      - ${HOME}/.aws:/root/.aws:ro
+      # The read position in each log file and the lines not delivered yet.
+      - fluent-bit-state:/var/lib/fluent-bit
+      - poller-logs:/var/log/scrolit/poller:ro
+      - llm-logs:/var/log/scrolit/llm:ro
+    restart: unless-stopped
+
+configs:
+  fluent-bit:
+    file: ./fluent-bit/fluent-bit.yaml
+
+volumes:
+  poller-logs:
+  llm-logs:
+  fluent-bit-state:

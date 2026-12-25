@@ -1,0 +1,3 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is excluded by
+# .gitignore, so the address stays out of the repository.
+budget_alert_emails = ["you@example.com"]
