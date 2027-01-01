@@ -1,0 +1,15 @@
+# Summarizes with Claude instead of the local model. Holds only what differs
+# from compose.yml, so use the two together:
+#   docker compose -f compose.yml -f compose.claude.yml up -d poller
+services:
+  poller:
+    # The local model server is not needed.
+    depends_on: !reset []
+    environment:
+      LLM_BACKEND: claude
+      LLM_MODEL: ${LLM_MODEL:-claude-sonnet-5-6}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?ANTHROPIC_API_KEY is required}
+
+  # Not started by "up" without this profile. A running one is left alone.
+  llm:
+    profiles: [local-model]

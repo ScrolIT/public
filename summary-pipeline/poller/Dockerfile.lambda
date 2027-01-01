@@ -1,0 +1,27 @@
+# Container image for the summarizer AWS Lambda.
+# Build from summary-pipeline/ so the schemas in common/ can be copied:
+#   docker build --platform linux/amd64 --provenance=false -f poller/Dockerfile.lambda -t scrolit-summarizer-lambda:latest .
+FROM public.ecr.aws/lambda/python:3.13 AS builder
+
+COPY --from=ghcr.io/astral-sh/uv:0.13.6 /uv /bin/uv
+
+WORKDIR /build
+COPY poller/pyproject.toml poller/uv.lock ./
+
+# Export locked runtime dependencies without dev packages (pytest) and install
+# directly into a flat directory copied into LAMBDA_TASK_ROOT below.
+RUN uv export --locked --no-dev --no-hashes --no-emit-project -o /tmp/requirements.txt && \
+    uv pip install --system --no-cache --target /opt/deps -r /tmp/requirements.txt
+
+FROM public.ecr.aws/lambda/python:3.13
+
+COPY --from=builder /opt/deps ${LAMBDA_TASK_ROOT}/
+# Keep the repository layout under summary-pipeline/ so poller/message.py
+# resolves ../../common to summary-pipeline/common.
+COPY common/*.schema.json ${LAMBDA_TASK_ROOT}/summary-pipeline/common/
+COPY poller/poller ${LAMBDA_TASK_ROOT}/summary-pipeline/poller/poller
+
+ENV PYTHONPATH=${LAMBDA_TASK_ROOT}/summary-pipeline/poller \
+    PYTHONUNBUFFERED=1
+
+CMD ["poller.lambda_handler.handler"]

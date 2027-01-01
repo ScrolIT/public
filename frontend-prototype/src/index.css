@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── 면 ──
+     순검정 대신 짙은 차콜. 반투명 유리 면이 배경 위에서 구분되도록 한 단계 띄운다. */
+  --color-bg: #121212;
+  --color-surface: #1c1c1c;
+  --color-surface-2: #262626;
+  --color-line: #333333;
+
+  /* ── 글자 ──
+     ink-faint 는 비활성 탭, placeholder, "불러오는 중" 같은 읽지 않아도 되는 글자에만 쓴다.
+     읽혀야 하는 안내 문구는 ink-dim 을 쓴다. 배경 위 대비: ink-dim 5.6:1, ink-faint 4:1. */
+  --color-ink: #f2f2f2;
+  --color-ivory: #e4e4e4;
+  --color-ink-dim: #8c8c8c;
+  --color-ink-faint: #737373;
+
+  /* ── 포인트 ──
+     accent: 글자·선·작은 강조에 쓰는 민트.
+     accent-deep: 선택된 칩처럼 면을 채울 때 쓰는 짙은 초록. 위에 흰 글자를 올린다. */
+  --color-accent: #6fe3a0;
+  --color-accent-deep: #3e8a50;
+  --color-danger: #ff8f8f;
+
+  /* ── 서체 ──
+     본문·UI는 고딕. 명조는 워드마크에서만 쓴다. */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+  --font-wordmark: "Nanum Myeongjo", serif;
+
+  /* ── 타이포 스케일 ──
+     7단계로 고정한다. 이 목록에 없는 크기는 쓰지 않는다.
+     .5px 는 눈으로 구분되지 않으면서 지킬 규칙만 늘린다. */
+  --text-meta: 11px;   /* 시간, 카운트, 캡션 */
+  --text-label: 12px;  /* 칩, 카테고리 라벨 */
+  --text-aux: 13px;    /* 보조 본문, 설명문 */
+  --text-body: 14px;   /* 본문, 목록 제목 */
+  --text-head: 16px;   /* 섹션 제목 */
+  --text-card: 20px;   /* 기사 제목, 화면 제목 */
+  --text-hero: 26px;   /* 최상위 헤드라인 */
+
+  /* ── 모서리 ──
+     각진 인상을 유지하는 범위. card 를 벗어나지 않는다. */
+  --radius-chip: 4px;
+  --radius-card: 6px;
+  --radius-sheet: 12px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  background: #121212;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #121212;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 레이어 밖에 두면 Tailwind 유틸리티(@layer utilities)보다 우선해서
+   버튼의 text-* · font-* 클래스가 모두 무시된다. 반드시 base 레이어에 둔다. */
+@layer base {
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+/* 스크롤 영역 공통 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 카테고리·섹션 라벨.
+   자간을 넓게 주면 라틴에는 조판 느낌이 나지만 한글은 자소에 이미 여백이
+   있어서 글자가 흩어져 보인다. 카테고리 6개 중 5개가 한글이라 0.03em 까지만.
+   text-transform: uppercase 는 한글에 무효라 뺐다. */
+@utility label {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* 반투명 유리 면. 탭바·시트·토스트처럼 콘텐츠 위에 떠 있는 요소에 쓴다 */
+@utility glass {
+  background: rgba(30, 30, 30, 0.55);
+  border-color: rgba(255, 255, 255, 0.09);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+
+/* iOS 텍스트 확대 방지 */
+input,
+textarea {
+  font-size: 16px;
+}

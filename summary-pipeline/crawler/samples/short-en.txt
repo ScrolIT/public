@@ -1,0 +1,11 @@
+Managed message queue raises its message size limit to 1 MiB
+
+A fictional cloud provider announced today that its managed message queue service now supports messages of up to 1 MiB, quadrupling the previous limit of 256 KiB.
+
+The change applies to all regions at no extra cost. Messages larger than 256 KiB are billed as multiple requests, one for each 64 KiB chunk, as before.
+
+According to the announcement, the most common request from customers was to send documents such as crawled web pages or log batches without first uploading them to object storage. Until now, the usual workaround was to store the payload elsewhere and send only a pointer in the message.
+
+The provider also said that existing client libraries keep working without changes, but recommended upgrading to the latest SDK version to get better retry behavior for large messages.
+
+This article is test data for the ScrolIT summary pipeline and does not describe a real announcement.

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scroll-it.site/schemas/news-crawled-message/v1.json",
+  "title": "News crawled message",
+  "description": "Body of an SQS message the crawler sends for one article. Sent to the news-crawled queue, or straight to its dead-letter queue news-crawled-dlq when content.truncated is true.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "article_id",
+    "url",
+    "source",
+    "title",
+    "author",
+    "published_at",
+    "crawled_at",
+    "content"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "article_id": {
+      "description": "Lowercase hex SHA-256 of the UTF-8 bytes of url. The poller skips a message whose article_id is already stored.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "url": {
+      "description": "Normalized article URL: lowercase scheme and host, no fragment, tracking parameters (utm_*, fbclid) removed, trailing slash kept as is.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://[^#]+$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["site_name", "feed_url"],
+      "properties": {
+        "site_name": {
+          "description": "site_name from the feed list, as written there.",
+          "type": "string",
+          "minLength": 1
+        },
+        "feed_url": {
+          "description": "rss_link from the feed list, as written there.",
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "title": {
+      "description": "Entry title as given by the feed.",
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": ["string", "null"]
+    },
+    "published_at": {
+      "description": "RSS pubDate or Atom updated, converted to UTC. null when the feed has none or it cannot be parsed.",
+      "type": ["string", "null"],
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "crawled_at": {
+      "description": "UTC time the article body was fetched.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "char_count", "truncated", "original_char_count"],
+      "properties": {
+        "text": {
+          "description": "Cleaned article body as plain text, cut to at most 80000 characters.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80000
+        },
+        "char_count": {
+          "description": "Length of text in characters (Unicode code points).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 80000
+        },
+        "truncated": {
+          "description": "true when the body was longer than 80000 characters and was cut. Such a message most likely comes from a crawler bug and goes to the dead-letter queue.",
+          "type": "boolean"
+        },
+        "original_char_count": {
+          "description": "Length of the body before cutting. Equals char_count when truncated is false.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "if": {
+        "properties": { "truncated": { "const": true } }
+      },
+      "then": {
+        "properties": { "original_char_count": { "minimum": 80001 } }
+      },
+      "else": {
+        "properties": { "original_char_count": { "maximum": 80000 } }
+      }
+    }
+  }
+}

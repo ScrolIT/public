@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is excluded by
+# .gitignore, so the token in the URL stays out of the repository.
+# Copy the endpoint from the AWS SNS alert source in incident.io.
+incident_io_sns_endpoint = "https://incident-io.example/replace-me"

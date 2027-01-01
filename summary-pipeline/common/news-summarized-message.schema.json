@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scroll-it.site/schemas/news-summarized-message/v3.json",
+  "title": "News summarized message",
+  "description": "Body of an SQS message the poller sends to the news-summarized queue for one article: the crawled message it received, unchanged, and the summary of it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "article", "summary", "summarization", "verification"],
+  "properties": {
+    "schema_version": {
+      "const": 3
+    },
+    "article": {
+      "description": "The news-crawled message the summary was made from, as received. Its article_id is the key the result is stored under.",
+      "$ref": "https://scroll-it.site/schemas/news-crawled-message/v1.json"
+    },
+    "summary": {
+      "description": "Model output. Also given to the model server as the output schema; the length limits stop a model that starts repeating itself. Korean except the evidence, which is copied from the article in its own language.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title_ko", "summary", "category", "key_points"],
+      "properties": {
+        "title_ko": {
+          "description": "The article title in Korean.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "summary": {
+          "description": "Two or three sentences.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "category": {
+          "description": "One of the seven category codes of the backend's category table: ai, dev (software development), tech (other IT and consumer tech), hardware, security, policy (law, regulation, government), biz (business, funding, markets).",
+          "enum": ["ai", "dev", "tech", "hardware", "security", "policy", "biz"]
+        },
+        "key_points": {
+          "description": "Exactly three points. Each comes with the article sentences it rests on.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "evidence"],
+            "properties": {
+              "text": {
+                "description": "One point, in Korean.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "evidence": {
+                "description": "One to three contiguous excerpts copied verbatim from the article text without translating or rewording, supporting every claim in the point.",
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "summarization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "prompt_version",
+        "summarized_at",
+        "prompt_tokens",
+        "completion_tokens"
+      ],
+      "properties": {
+        "model": {
+          "description": "Model name as served by the model server (llama-server --alias).",
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt_version": {
+          "description": "Version of the poller's prompt. Bumped whenever the prompt changes, so results can be told apart.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "summarized_at": {
+          "description": "UTC time the model returned the summary.",
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "prompt_tokens": {
+          "description": "Total prompt tokens used across generation attempts for the article.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "completion_tokens": {
+          "description": "Total completion tokens used across generation attempts for the article.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "verifier_model",
+        "verifier_version",
+        "attempts",
+        "selected_attempt",
+        "match_mode",
+        "lines"
+      ],
+      "properties": {
+        "status": {
+          "enum": ["verified", "unverified"]
+        },
+        "verifier_model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verifier_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "selected_attempt": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "match_mode": {
+          "enum": ["strict", "soft"]
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["passed", "quote_match", "score", "rule"],
+            "properties": {
+              "passed": {
+                "type": "boolean"
+              },
+              "quote_match": {
+                "enum": ["strict", "soft", "mismatch"]
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "rule": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["context_terms", "unseen"],
+                "properties": {
+                  "context_terms": {
+                    "type": "array",
+                    "items": {"type": "string"}
+                  },
+                  "unseen": {
+                    "type": "array",
+                    "items": {"type": "string"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "impacts": {
+      "description": "Optional. One Korean line per user domain (the backend's user_domain codes) on what the article means for that reader, written after the summary is verified. A domain whose line failed the rule check is left out; the field is left out when no line passed. The backend stores each line in card_variant.perspective.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "developer": {"$ref": "#/$defs/impact_line"},
+        "it_professional": {"$ref": "#/$defs/impact_line"},
+        "student": {"$ref": "#/$defs/impact_line"}
+      }
+    },
+    "terms": {
+      "description": "Optional. Technical terms in the summary explained for a general reader, written after the summary is verified. Each name appears in a key point, so the app can highlight it there. A term that failed the rule check is left out; the field is left out when none passed. The backend stores each term once in its term table, keeping the first explanation, and links it to the card.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {"$ref": "#/$defs/term"}
+    },
+    "analysis": {
+      "description": "Optional per-attempt trace for offline quality and verifier analysis. Consumers that only store the selected summary may ignore this field.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attempts"],
+      "properties": {
+        "attempts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["attempt"],
+            "properties": {
+              "attempt": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "key_points": {
+                "$ref": "#/properties/summary/properties/key_points"
+              },
+              "scores": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "error": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "impact_line": {
+      "description": "One or two Korean sentences for one reader.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "category", "definition"],
+      "properties": {
+        "name": {
+          "description": "The term as written in the summary, optionally followed by a Korean or English expansion in parentheses, such as \"LLM (대규모 언어 모델)\".",
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "category": {
+          "description": "The category code the term belongs to, from the same seven as summary.category.",
+          "$ref": "#/properties/summary/properties/category"
+        },
+        "definition": {
+          "description": "One or two plain Korean sentences.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "example": {
+          "description": "Optional. One Korean sentence showing the term in use.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      }
+    }
+  }
+}

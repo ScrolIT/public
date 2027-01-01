@@ -1,0 +1,11 @@
+# 로컬 개발 및 dev 서버(docker-compose.dev.yml) 전용 설정.
+# 운영 기본값(application.yml)에서는 SQL debug 로그를 끈다.
+spring:
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    org.hibernate.SQL: debug
